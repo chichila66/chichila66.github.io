@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國一公民 L3：適性化挑戰賽</title>
+    <style>
+        body {
+            font-family: 'Microsoft JhengHei', sans-serif;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+        }
+        .game-container {
+            background: white;
+            width: 95%;
+            max-width: 700px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 25px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 85vh; 
+        }
+        
+        /* Header Info */
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 10px;
+        }
+        .info-box {
+            text-align: center;
+        }
+        .info-label { font-size: 0.8rem; color: #888; }
+        .info-value { font-size: 1.2rem; font-weight: bold; color: #333; }
+        .coin-value { color: #e67e22; }
+        
+        /* Difficulty Badge */
+        .badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        .lvl-easy { background: #2ecc71; }
+        .lvl-med { background: #f1c40f; color: #555; }
+        .lvl-hard { background: #e74c3c; }
+
+        /* Timer */
+        .timer-wrap {
+            width: 100%;
+            height: 12px;
+            background: #eee;
+            border-radius: 6px;
+            margin: 10px 0 20px 0;
+            overflow: hidden;
+        }
+        .timer-bar {
+            height: 100%;
+            width: 100%;
+            background: #3498db;
+            transition: width 0.1s linear;
+        }
+
+        /* Question Area */
+        .question-area {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: justify;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        /* Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: auto;
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            color: #495057;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            position: relative;
+        }
+        .option-btn:hover {
+            background: #e3f2fd;
+            border-color: #3498db;
+            transform: translateY(-3px);
+        }
+        .option-btn:active { transform: translateY(0); }
+
+        /* Overlays */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.98);
+            border-radius: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            display: none;
+        }
+        .big-btn {
+            background: #3498db; color: white;
+            font-size: 1.5rem; padding: 15px 50px;
+            border-radius: 50px; border: none; cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        .feedback-title { font-size: 3rem; margin-bottom: 10px; }
+        .feedback-desc { font-size: 1.2rem; color: #555; margin: 10px 30px; line-height: 1.5; }
+        .reward-text { font-size: 1.5rem; color: #f39c12; font-weight: bold; margin: 10px 0; }
+
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    
+    <div class="header-bar">
+        <div class="info-box">
+            <div class="info-label">題數</div>
+            <div class="info-value"><span id="current-q-num">1</span>/30</div>
+        </div>
+        <div class="info-box">
+            <div id="level-badge" class="badge lvl-easy">簡單</div>
+        </div>
+        <div class="info-box">
+            <div class="info-label">金幣</div>
+            <div class="info-value coin-value">💰 <span id="score">0</span></div>
+        </div>
+    </div>
+
+    <div class="timer-wrap">
+        <div class="timer-bar" id="timer-bar"></div>
+    </div>
+
+    <div class="question-area" id="question-text">
+        題目載入中...
+    </div>
+
+    <div class="options-grid" id="options-container">
+        </div>
+
+    <div id="start-screen" class="overlay" style="display: flex;">
+        <h1 style="color:#2c3e50; margin-bottom:10px;">公民會考模擬戰</h1>
+        <p style="color:#7f8c8d; font-size:1.1rem;">
+            共 30 題，每題倒數 10 秒。<br>
+            答對難度會提升，金幣也會變多！<br>
+            <span style="color:#2ecc71">● 簡單 +100</span> <span style="color:#f1c40f">● 中等 +200</span> <span style="color:#e74c3c">● 困難 +300</span>
+        </p>
+        <button class="big-btn" onclick="initGame()">開始挑戰</button>
+    </div>
+
+    <div id="feedback-screen" class="overlay">
+        <div class="feedback-title" id="fb-icon">⭕</div>
+        <div class="reward-text" id="fb-reward"></div>
+        <div class="feedback-desc" id="fb-text"></div>
+        <button class="big-btn" onclick="nextTurn()">下一題</button>
+    </div>
+
+    <div id="end-screen" class="overlay">
+        <h1>測驗結束</h1>
+        <p>你的最終成績</p>
+        <div style="font-size: 3rem; color: #e67e22; font-weight: bold; margin: 20px 0;">
+            💰 <span id="final-score">0</span>
+        </div>
+        <p id="final-comment" style="color:#555;"></p>
+        <button class="big-btn" onclick="initGame()">再玩一次</button>
+    </div>
+
+</div>
+
+<script>
+    // === 題庫資料 (依照難度分類) ===
+    const db = {
+        easy: [
+            { q: "由一對夫妻及其未婚子女組成的家庭，我們稱為什麼？", opts: ["折衷家庭", "小家庭", "大家庭", "頂客家庭"], a: 1, exp: "這就是最核心的家庭型態，又稱核心家庭。" },
+            { q: "小明的哥哥結婚了，哥哥的妻子是小明的什麼人？", opts: ["直系血親", "法定血親", "姻親", "旁系血親"], a: 2, exp: "哥哥的妻子屬於「血親的配偶」，是姻親。" },
+            { q: "經過法院認可的收養關係，在法律上稱為什麼？", opts: ["自然血親", "法定血親", "姻親", "寄養家庭"], a: 1, exp: "收養在法律上建立的親子關係，稱為法定血親或擬制血親。" },
+            { q: "民法規定，子女的姓氏應該如何決定？", opts: ["一律從父姓", "一律從母姓", "由父母書面約定", "由戶政事務所決定"], a: 2, exp: "基於性別平權，子女姓氏由父母書面約定。" },
+            { q: "下列哪一種家庭型態，是指三代同堂（祖父母+父母+孫子女）？", opts: ["小家庭", "折衷家庭", "重組家庭", "頂客家庭"], a: 1, exp: "小家庭加上直系尊親屬，稱為折衷家庭。" },
+            { q: "夫妻結婚後雙雙都在工作，並協議不生小孩，這稱為什麼家庭？", opts: ["單親家庭", "隔代教養", "頂客家庭", "兩地家庭"], a: 2, exp: "Double Income No Kids，簡稱 DINK。" },
+            { q: "小美的父母離婚了，她跟媽媽一起住，這屬於什麼家庭型態？", opts: ["重組家庭", "單親家庭", "新住民家庭", "折衷家庭"], a: 1, exp: "由父或母單獨一方照顧未婚子女，為單親家庭。" },
+            { q: "民法規定，對於未成年子女的保護及教養權利義務（親權），應由誰行使？", opts: ["父親", "母親", "父母共同行使", "祖父母"], a: 2, exp: "親權由父母共同行使，這是性別平權的展現。" },
+            { q: "爸爸的弟弟（叔叔）在親屬關係中屬於哪一類？", opts: ["直系血親", "旁系血親", "姻親", "沒有關係"], a: 1, exp: "叔叔和我有共同血緣但非直系，是旁系血親。" },
+            { q: "爺爺和外公在法律上屬於什麼關係？", opts: ["姻親", "血親", "配偶", "沒有親屬關係"], a: 3, exp: "親家之間（血親的配偶的血親）在民法上沒有親屬關係。" }
+        ],
+        medium: [
+            { q: "阿強的爸爸再婚，繼母帶來了一個女兒。請問阿強與這個新姊姊的家庭屬於什麼型態？", opts: ["折衷家庭", "重組家庭", "隔代教養", "頂客家庭"], a: 1, exp: "由配偶一方或雙方帶著前次婚姻子女組成的，稱為重組家庭。" },
+            { q: "關於「姻親」的範圍，下列何者「錯誤」？", opts: ["血親的配偶", "配偶的血親", "血親的配偶的血親", "配偶的血親的配偶"], a: 2, exp: "民法姻親只有三種，「血親的配偶的血親」（如親家）不是姻親。" },
+            { q: "小華父母因工作長期在國外，他從小由「爺爺奶奶」照顧長大。這屬於哪種家庭？", opts: ["折衷家庭", "頂客家庭", "隔代教養家庭", "兩地家庭"], a: 2, exp: "父母缺席，由祖父母承擔主要照顧責任，為隔代教養。" },
+            { q: "關於家庭權利義務，當父母意見不合（如要讀哪間小學）時，法院會依據什麼原則裁定？", opts: ["父權優先", "經濟能力高者決定", "子女最佳利益", "抽籤決定"], a: 2, exp: "現代法律不看誰賺錢多或性別，而是看什麼對孩子最好。" },
+            { q: "阿明已經 30 歲且身體健康，卻不工作在家啃老。請問父母還有「扶養義務」嗎？", opts: ["有，天下父母心", "有，直到他結婚", "無，成年且有謀生能力", "無，除非他生病"], a: 2, exp: "父母對成年子女的扶養義務，前提是子女「無謀生能力」。" },
+            { q: "舅舅的太太（舅媽），在親屬分類上屬於？", opts: ["旁系血親", "直系血親", "姻親", "法定血親"], a: 2, exp: "舅媽是「媽媽的兄弟（血親）的配偶」，所以是姻親。" },
+            { q: "關於家務分工，下列敘述何者符合《民法》規範？", opts: ["家事是女人的事", "賺錢的人不用做家事", "夫妻互為家務代理人", "一定要請傭人"], a: 2, exp: "民法規定夫妻互為日常家務代理人，且應共同分擔家庭費用與勞務。" },
+            { q: "下列哪一種親屬關係，無法透過「法律」解除（除非死亡）？", opts: ["配偶", "自然血親", "法定血親", "姻親"], a: 1, exp: "自然血親（如親生父母子女）的關係是天生的，法律上無法切斷。" },
+            { q: "小玉的媽媽是越南人，爸爸是台灣人，這種家庭型態最準確的稱呼是？", opts: ["兩地家庭", "跨國婚姻家庭", "重組家庭", "折衷家庭"], a: 1, exp: "配偶一方為外籍人士，稱為跨國婚姻（新住民）家庭。" },
+            { q: "所謂的「連襟」是指什麼關係？", opts: ["兄弟的妻子之間", "姊妹的丈夫之間", "親家之間", "婆媳之間"], a: 1, exp: "姊妹的丈夫互稱連襟，屬於「配偶的血親的配偶」。" }
+        ],
+        hard: [
+            { q: "小智的姑姑結婚了，請問姑丈屬於小智的哪種親屬？姑丈如果過世，小智有繼承權嗎？", opts: ["姻親，有繼承權", "姻親，無繼承權", "旁系血親，有繼承權", "旁系血親，無繼承權"], a: 1, exp: "姑丈是姻親。我國法律規定，只有配偶和血親有繼承權，姻親沒有。" },
+            { q: "關於現代家庭功能的變遷，下列敘述何者正確？", opts: ["生育功能完全被醫院取代", "經濟功能由生產轉為消費", "教育功能完全由學校取代", "保護照顧功能消失"], a: 1, exp: "現代家庭不再是生產單位（農耕），而轉變為以消費為主的經濟單位。" },
+            { q: "依據《民法》，若子女遭受父母嚴重虐待（家暴），子女成年後可以向法院請求什麼？", opts: ["斷絕親子關係", "減輕或免除扶養父母義務", "要求國家賠償", "強制父母離婚"], a: 1, exp: "自然血親不能斷絕，但可請求法院「減輕或免除」對父母的扶養義務。" },
+            { q: "王先生全職在家帶小孩，太太外出工作。關於王先生的權益，下列何者正確？", opts: ["他沒有收入，地位較低", "家務勞動有價值，可自由使用家庭生活費", "他不能過問太太薪水", "離婚時他不能分財產"], a: 1, exp: "民法肯定家務勞動價值，在家操持家務者也有權利使用家庭收入（處分金）。" },
+            { q: "關於「旁系血親」，下列哪一組全是旁系血親？", opts: ["父母、祖父母", "兄弟姊妹、堂表兄弟姊妹", "伯父、伯母", "配偶、子女"], a: 1, exp: "A是直系，C伯母是姻親，D配偶非血親。只有B全是有血緣但非直系的旁系。" },
+            { q: "甲男與乙女結婚，甲男的哥哥娶了乙女的妹妹。請問甲男的哥哥與乙女的妹妹是什麼關係？", opts: ["血親的配偶", "配偶的血親", "配偶的血親的配偶", "沒有關係"], a: 2, exp: "這是「親上加親」。甲兄是「甲（配偶）的哥哥（血親）」，對乙妹來說也可視為姻親的一種形式。" },
+            { q: "關於「收養」，下列敘述何者符合我國法律規定？", opts: ["只要雙方同意即可", "必須向戶政事務所登記即可", "必須經法院認可", "年紀大的人不能被收養"], a: 2, exp: "收養是身分契約，為了保障被收養人，必須經過「法院」認可才生效。" },
+            { q: "小華是獨生女，婚後想保留本姓，丈夫也同意。請問將來生的小孩一定要從父姓嗎？", opts: ["一定，這是傳統", "不一定，但若無約定則從父姓", "不一定，由父母書面約定", "一定，除非丈夫入贅"], a: 2, exp: "子女姓氏由父母書面約定，若約定不成則在戶政事務所抽籤。" },
+            { q: "家庭型態與社會變遷息息相關，下列何者「不是」導致單親家庭增加的主要原因？", opts: ["離婚率上升", "未婚生子觀念改變", "高齡化社會", "喪偶"], a: 2, exp: "高齡化通常導致折衷家庭或獨居老人增加，與單親家庭形成的直接關聯較小。" },
+            { q: "對於「家庭暴力」的受害者，可以向法院聲請什麼來保護自己？", opts: ["限制出境令", "緊急命令", "保護令", "逮捕令"], a: 2, exp: "依據家庭暴力防治法，受害者可向法院聲請「保護令」。" }
+        ]
+    };
+
+    // === 遊戲狀態變數 ===
+    let currentLevel = 0; // 0:Easy, 1:Med, 2:Hard
+    let turnCount = 0;
+    let maxTurns = 30;
+    let score = 0;
+    let timer;
+    let timeLeft = 10; // 倒數10秒
+    let currentQData = null;
+
+    // === 遊戲控制 ===
+    function initGame() {
+        score = 0;
+        turnCount = 0;
+        currentLevel = 0;
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('end-screen').style.display = 'none';
+        updateUI();
+        nextTurn();
+    }
+
+    function nextTurn() {
+        document.getElementById('feedback-screen').style.display = 'none';
+        
+        if (turnCount >= maxTurns) {
+            gameOver();
+            return;
+        }
+
+        turnCount++;
+        
+        // 根據難度選擇題目
+        let pool = [];
+        if (currentLevel === 0) pool = db.easy;
+        else if (currentLevel === 1) pool = db.medium;
+        else pool = db.hard;
+
+        // 隨機選題
+        const randIndex = Math.floor(Math.random() * pool.length);
+        currentQData = pool[randIndex];
+
+        // 渲染畫面
+        updateUI();
+        renderQuestion();
+        startTimer();
+    }
+
+    function renderQuestion() {
+        document.getElementById('question-text').innerText = currentQData.q;
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+        
+        currentQData.opts.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(idx);
+            container.appendChild(btn);
+        });
+    }
+
+    function startTimer() {
+        timeLeft = 10;
+        document.getElementById('timer-bar').style.width = '100%';
+        document.getElementById('timer-bar').style.backgroundColor = '#3498db';
+        
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => {
+            timeLeft -= 0.1;
+            const pct = (timeLeft / 10) * 100;
+            const bar = document.getElementById('timer-bar');
+            bar.style.width = pct + '%';
+            
+            // 顏色變化
+            if(timeLeft < 3) bar.style.backgroundColor = '#e74c3c';
+            else if(timeLeft < 6) bar.style.backgroundColor = '#f1c40f';
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                showFeedback(false, "時間到！ " + currentQData.exp);
+            }
+        }, 100);
+    }
+
+    function checkAnswer(idx) {
+        clearInterval(timer);
+        const isCorrect = (idx === currentQData.a);
+        let msg = currentQData.exp;
+        
+        // 分數與難度調整邏輯
+        if (isCorrect) {
+            let point = 0;
+            if (currentLevel === 0) point = 100;
+            if (currentLevel === 1) point = 200;
+            if (currentLevel === 2) point = 300;
+            
+            score += point;
+            
+            // 升級機制：答對就升級（最高到 Hard）
+            if (currentLevel < 2) currentLevel++;
+            
+            showFeedback(true, msg, point);
+        } else {
+            // 降級機制：答錯就降級（最低到 Easy）
+            if (currentLevel > 0) currentLevel--;
+            
+            showFeedback(false, msg, 0);
+        }
+    }
+
+    function showFeedback(isCorrect, text, points) {
+        const screen = document.getElementById('feedback-screen');
+        const icon = document.getElementById('fb-icon');
+        const reward = document.getElementById('fb-reward');
+        const desc = document.getElementById('fb-text');
+        
+        screen.style.display = 'flex';
+        desc.innerText = text;
+
+        if (isCorrect) {
+            icon.innerText = '🎉';
+            reward.innerHTML = `+${points} <span style="font-size:1rem">金幣</span>`;
+            reward.style.color = '#e67e22';
+            // 播放音效可選
+        } else {
+            icon.innerText = '😅';
+            reward.innerText = '難度調整中...';
+            reward.style.color = '#7f8c8d';
+        }
+    }
+
+    function updateUI() {
+        document.getElementById('current-q-num').innerText = turnCount;
+        document.getElementById('score').innerText = score;
+        
+        const badge = document.getElementById('level-badge');
+        badge.className = 'badge';
+        if (currentLevel === 0) {
+            badge.innerText = '簡單';
+            badge.classList.add('lvl-easy');
+        } else if (currentLevel === 1) {
+            badge.innerText = '中等';
+            badge.classList.add('lvl-med');
+        } else {
+            badge.innerText = '困難';
+            badge.classList.add('lvl-hard');
+        }
+    }
+
+    function gameOver() {
+        document.getElementById('end-screen').style.display = 'flex';
+        document.getElementById('final-score').innerText = score;
+        
+        let comment = "";
+        if (score > 7000) comment = "太神了！你是公民小博士！🎓";
+        else if (score > 4000) comment = "表現不錯！觀念很清楚喔！👍";
+        else comment = "再多複習一下講義會更強喔！💪";
+        
+        document.getElementById('final-comment').innerText = comment;
+    }
+
+</script>
+
+</body>
+</html>
