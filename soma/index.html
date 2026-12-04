@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關於索馬立方的那些事｜民生國中數學領域</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topnav" id="topnav">
+  <a href="#cover" class="brand">索馬立方</a>
+  <a href="#what">是甚麼？</a>
+  <a href="#origin">怎麼來的？</a>
+  <a href="#why">為什麼是這七塊？</a>
+  <a href="#quiz" class="hot">闖關挑戰</a>
+  <a href="#more">還能拼什麼？</a></nav>
+
+<!-- ===== 封面 ===== -->
+<section class="slide cover" id="cover">
+  <img class="hex" src="assets/ppt1.png" alt="">
+  <div class="cover-text">
+    <h1>關於<span class="blue">索馬立方</span><br>的那些事.......</h1>
+    <hr class="bar">
+    <p>你喜歡挑戰腦力遊戲嗎？<br>一起來認識「<span class="blue">索馬立方</span>」！</p>
+    <div class="cover-btns">
+      <a class="btn big" href="#quiz">開始闖關 ➜</a>
+      <button class="btn ghost" id="explodeBtn">拆開看看</button>
+    </div>
+  </div>
+  <div class="cover-3d">
+    <canvas id="coverCanvas"></canvas>
+    <div class="tip">👆 用手指拖曳可以轉動</div>
+  </div>
+  <div class="signature">嘉義市立民生國民中學數學領域教師</div>
+</section>
+
+<!-- ===== 是甚麼 ===== -->
+<section class="slide" id="what">
+  <div class="label right">索馬立方?是甚麼?</div>
+  <div class="two-col">
+    <div class="piece-ring" id="pieceRing"></div>
+    <div class="body-text">
+      <p>用<b>27</b>個大小完全相同的立方體，以<b>三塊</b>或<b>四塊</b>連結在一起，構成<b>七種</b>完全不同的形狀組合，而這七種形狀不同的積木，可組合成一個 <b>3×3×3</b> 的大立方體。</p>
+      <div class="formula">3 ＋ 4 × 6 ＝ 27 ＝ 3 × 3 × 3</div>
+      <p class="small">👉 點一下任何一塊積木，可以放大轉動看看！</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 怎麼來的 ===== -->
+<section class="slide" id="origin">
+  <div class="label right">索馬立方是怎麼來的？</div>
+  <div class="two-col">
+    <img class="pic" src="assets/ppt5.png" alt="七塊索馬積木">
+    <div class="body-text">
+      <p>丹麥數學家－皮亞特海恩 <b>Piet Hein</b><br>在 1930 年代中期，聽物理演講時，<br>構思出了索馬立方～</p>
+      <p>他想知道，<br>這些不規則的立體，<br><span class="blue b">能不能合併成正方體？</span></p>
+    </div>
+  </div>
+  <div class="quote-box">
+    <img src="assets/ppt6.png" alt="Piet Hein" class="hein">
+    <div>
+      <div class="label inline">索馬立方 SOMA CUBE</div>
+      <p class="quote">設計者海恩 Piet Hein：<br>這是大自然的美麗異象，七種最簡單的正立方塊之不規則組合，又可以合成一個正立方體。<br>出於單一的變異，又歸於單一；<b>它是世上最小的哲學系統。</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 為什麼是這七塊 ===== -->
+<section class="slide" id="why">
+  <div class="label left">但為什麼?是這七塊?<small>皮亞特海恩是這麼想的…</small></div>
+  <p class="lead">把 3 個或 4 個小方塊「面對面」黏在一起，所有可能的形狀只有下面這 10 種。<br>海恩把<b class="red">沒有凹角</b>（排成一直線、或疊成方塊）的形狀淘汰，剩下的<b class="blue">剛好 7 種</b>！</p>
+  <div class="why-grid" id="whyGrid"></div>
+  <p class="lead small">✨ 淘汰後剩下 1 塊 3 格 ＋ 6 塊 4 格，總共 3＋24＝<b>27</b> 格，剛好是 3×3×3 的立方體！</p>
+</section>
+
+<!-- ===== 闖關 ===== -->
+<section class="slide" id="quiz">
+  <div class="label left">挑戰看看！<small>It's your turn!</small></div>
+  <div class="stage-tabs">
+    <button class="stage-tab active" data-stage="0">第 1 關<span id="st0"></span></button>
+    <button class="stage-tab" data-stage="1">第 2 關<span id="st1"></span></button>
+    <button class="stage-tab" data-stage="2">第 3 關<span id="st2"></span></button>
+  </div>
+
+  <!-- Q1 & Q2 -->
+  <div class="stage" id="stage0"></div>
+  <div class="stage hidden" id="stage1"></div>
+
+  <!-- Q3 -->
+  <div class="stage hidden" id="stage2">
+    <div class="card builder">
+      <div class="q-head"><span class="qnum">問題 3</span>請利用這 7 塊拼出 3×3×3 的正立方體。</div>
+      <div class="canvas-wrap">
+        <canvas id="buildCanvas"></canvas>
+        <div class="build-msg" id="buildMsg">先用手邊的積木拼拼看，想知道答案再按「看解答」！</div>
+      </div>
+      <div class="row center">
+        <button class="btn big" id="solveBtn">👀 看解答</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 還能拼什麼 ===== -->
+<section class="slide" id="more">
+  <div class="label left">索馬立方，<br>只能拼立方體嗎？</div>
+  <p class="lead">有趣的索馬立方，只憑這 7 種方塊組合，就能創造出超多種形狀！<br>光是拼成 3×3×3 的正立方體，就有 <b class="blue big-num">240</b> 種不同的解法！！</p>
+  <div class="gallery-row">
+    <img src="assets/ppt18.png" alt="形狀範例"><img src="assets/ppt19.png" alt="形狀範例">
+    <img src="assets/ppt20.png" alt="形狀範例"><img src="assets/ppt21.png" alt="形狀範例">
+  </div>
+  <div class="two-col home">
+    <div>
+      <div class="label inline">回家試試看</div>
+      <p>以下每一個圖案都是用 7 個索瑪方塊拼成的，你想挑戰自己可以排出幾個嗎？</p>
+      <img class="zoomable home12" src="assets/home12.png" alt="回家試試看：12 種形狀">
+      <p class="src">資料來源：國立彰化師範大學數學系梁崇惠老師彙整，林晢晧先生增刪修編。</p>
+    </div>
+    <div>
+      <div class="label inline">立方塊還可以玩甚麼呢？</div>
+      <p>認識有趣的組木：兩個形狀奇特的組件，竟然可以卡在一起變成正立方體！</p>
+      <div class="kumiki">
+        <img src="assets/ppt23.png" alt="組木"><img src="assets/ppt24.png" class="arrow" alt="→"><img src="assets/ppt26.png" alt="組成立方體">
+      </div>
+      <div class="label inline">240 種解法</div>
+      <div class="pics240">
+        <img class="zoomable" src="assets/ppt16.png" alt="240 種解法"><img class="zoomable" src="assets/ppt17.png" alt="240 種解法">
+      </div>
+      <p class="src">資料來源：財團法人台北市九章教育基金會 孫文先老師 ppt</p>
+    </div>
+  </div>
+  <footer>嘉義市立民生國民中學 數學領域</footer>
+</section>
+
+<!-- 放大檢視 -->
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <button class="close" id="modalClose">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="confetti"></div>
+
+<script src="soma.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
