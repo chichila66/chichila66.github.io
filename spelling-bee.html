@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🐝 Spelling Bee 聽寫挑戰</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            background-color: #f0f8ff; 
+            padding-top: 20px; 
+            touch-action: manipulation; 
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 600px; /* 適合平板螢幕 */
+            margin: auto;
+        }
+        h1 { color: #333; margin-top: 0; margin-bottom: 5px; }
+        h3 { margin-top: 0; margin-bottom: 15px; color: #e91e63; }
+        #listen-btn { 
+            background-color: #008CBA; color: white; border: none; border-radius: 8px;
+            font-size: 22px; padding: 12px; width: 80%; cursor: pointer;
+        }
+        #listen-btn:hover { background-color: #007bb5; }
+        input { 
+            font-size: 26px; font-weight: bold; padding: 12px; width: 80%; 
+            margin: 15px 0; border: 2px solid #ccc; border-radius: 8px; 
+            text-align: center; letter-spacing: 2px;
+            background-color: #f9f9f9; /* 稍微變灰，暗示它是唯讀的 */
+        }
+        #message { 
+            margin-bottom: 15px; font-size: 20px; font-weight: bold; height: 30px;
+        }
+        
+        /* 虛擬鍵盤樣式 */
+        #keyboard { margin-top: 10px; }
+        .kb-row { display: flex; justify-content: center; margin-bottom: 8px; }
+        .key {
+            font-size: 22px; text-transform: lowercase; font-weight: bold;
+            padding: 12px 10px; margin: 0 4px; border: none; border-radius: 6px;
+            background-color: #e0e0e0; color: #333; cursor: pointer; flex: 1;
+            max-width: 45px;
+            box-shadow: 0 2px 0 #999;
+        }
+        .key:active { background-color: #bdbdbd; transform: translateY(2px); box-shadow: none; }
+        .action-key {
+            background-color: #ff9800; color: white; max-width: 100px; flex: 2; box-shadow: 0 2px 0 #cc7a00;
+        }
+        .action-key:active { background-color: #e68a00; }
+        .enter-key { 
+            background-color: #4CAF50; color: white; max-width: 100px; flex: 2; box-shadow: 0 2px 0 #388E3C; 
+        }
+        .enter-key:active { background-color: #45a049; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🐝 Spelling Bee</h1>
+        <h3 id="counter">剩下單字：15</h3>
+        
+        <button id="listen-btn" onclick="playCurrentWord()">🔊 Listen (聽單字)</button>
+        <br>
+        
+        <input type="text" id="userInput" placeholder="請用下方鍵盤輸入..." readonly>
+        <br>
+        
+        <div id="message"></div>
+
+        <div id="keyboard"></div>
+    </div>
+
+    <script>
+        // 你的 15 個單字庫
+        let words = [
+            "imitate", "jealous", "jewelry", "journey", "mixture", 
+            "network", "origins", "overlap", "parched", "peeping", 
+            "perform", "pottery", "pounced", "prevent", "retired"
+        ];
+
+        // 遊戲開始前先隨機打亂單字順序
+        words.sort(() => Math.random() - 0.5);
+
+        let isWaiting = false; // 狀態鎖，用來防止顯示答案時玩家亂按
+
+        // 播放目前陣列中第一個單字
+        function playCurrentWord() {
+            if (words.length === 0) return;
+            let utterance = new SpeechSynthesisUtterance(words[0]);
+            utterance.lang = 'en-US'; // 美式發音
+            utterance.rate = 0.8;     // 放慢語速
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // 建立虛擬鍵盤 (QWERTY 排列)
+        function renderKeyboard() {
+            const rows = [
+                ['q','w','e','r','t','y','u','i','o','p'],
+                ['a','s','d','f','g','h','j','k','l'],
+                ['z','x','c','v','b','n','m']
+            ];
+            let kbHtml = '';
+            rows.forEach(row => {
+                kbHtml += '<div class="kb-row">';
+                row.forEach(key => {
+                    kbHtml += `<button class="key" onclick="typeLetter('${key}')">${key}</button>`;
+                });
+                kbHtml += '</div>';
+            });
+            // 加入刪除與確定按鈕
+            kbHtml += `<div class="kb-row">
+                <button class="key action-key" onclick="backspace()">⌫ 刪除</button>
+                <button class="key enter-key" onclick="checkSpelling()">↵ 確定</button>
+            </div>`;
+            document.getElementById('keyboard').innerHTML = kbHtml;
+        }
+
+        // 打字功能
+        function typeLetter(letter) {
+            if (isWaiting || words.length === 0) return;
+            document.getElementById('userInput').value += letter;
+        }
+
+        // 刪除功能
+        function backspace() {
+            if (isWaiting || words.length === 0) return;
+            let input = document.getElementById('userInput');
+            input.value = input.value.slice(0, -1);
+        }
+
+        // 更新畫面上的數字與輸入框
+        function updateUI() {
+            let counterEl = document.getElementById('counter');
+            let inputEl = document.getElementById('userInput');
+            let msgEl = document.getElementById('message');
+            
+            inputEl.value = ""; // 清空輸入框
+            
+            if (words.length === 0) {
+                counterEl.innerText = "🎉 恭喜！全部單字挑戰完成！";
+                counterEl.style.color = "green";
+                msgEl.innerText = "";
+                document.getElementById('keyboard').style.display = 'none'; // 隱藏鍵盤
+                document.getElementById('listen-btn').style.display = 'none'; // 隱藏發音按鈕
+            } else {
+                counterEl.innerText = `剩下單字：${words.length}`;
+                msgEl.innerText = "";
+            }
+        }
+
+        // 檢查拼字邏輯
+        function checkSpelling() {
+            if (isWaiting || words.length === 0) return;
+            
+            let input = document.getElementById('userInput').value.trim().toLowerCase();
+            let currentWord = words[0]; // 永遠檢查陣列的第一個字
+            let msgEl = document.getElementById('message');
+            
+            // 如果沒輸入東西就按確定，不予理會
+            if (input === "") return;
+
+            isWaiting = true; // 鎖定鍵盤
+            
+            if (input === currentWord) {
+                // ✅ 答對了：離開輪迴 (從陣列最前面移除)
+                msgEl.style.color = "green";
+                msgEl.innerText = "✅ 正確！";
+                words.shift(); 
+                
+                // 等待 1 秒後換下一題
+                setTimeout(() => {
+                    isWaiting = false;
+                    updateUI();
+                    if (words.length > 0) playCurrentWord(); // 自動唸下一個字
+                }, 1000);
+                
+            } else {
+                // ❌ 答錯了：顯示叉叉跟答案，並丟到陣列最後面
+                msgEl.style.color = "red";
+                msgEl.innerText = `❌ 錯了！答案是：${currentWord}`;
+                
+                let wrongWord = words.shift(); // 拿出來
+                words.push(wrongWord);         // 塞到最後面
+                
+                // 等待 2.5 秒讓你記住正確答案
+                setTimeout(() => {
+                    isWaiting = false;
+                    updateUI();
+                    playCurrentWord(); // 自動唸下一個字
+                }, 2500); 
+            }
+        }
+
+        // 網頁載入時初始化
+        window.onload = function() {
+            renderKeyboard();
+            updateUI();
+        };
+    </script>
+</body>
+</html>
