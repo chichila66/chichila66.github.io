@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第5課 清帝國時期的農商發展｜阿福家族物語</title>
+<style>
+:root{--paper:#fbf6ec;--ink:#3b2f25;--muted:#7a6a5a;--line:#e4d7c3;--brown:#8a5a2b;--ok:#2f8a4c;--red:#c23b3b;--card:#fffdf8;
+--tea:#4f7a3a;--sugar:#c0622f;--camphor:#3d6f9c;--rice:#b98a1d}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:17px}
+header{background:linear-gradient(135deg,#5b3d23,#8a5a2b);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto;padding:10px 14px}
+header h1{font-size:1.08rem;margin:0;cursor:pointer;letter-spacing:1px}
+.pill{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:.92rem;cursor:pointer;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:14px 14px 90px}
+h2{font-size:1.4rem;margin:.2em 0 .4em}
+h3{font-size:1.15rem;margin:1.2em 0 .5em;color:#6b4320}
+.btn{border:2px solid #b89a72;background:#fff;color:var(--ink);font:inherit;font-size:.98rem;border-radius:12px;padding:7px 14px;margin:4px;cursor:pointer;transition:.15s}
+.btn:hover:not(:disabled){background:#fbf1e2}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.main{background:var(--brown);color:#fff;border-color:var(--brown)}
+.btn.main:hover:not(:disabled){background:#6f4720}
+.btn.sel{background:#ffe8a8;border-color:#d79b00}
+.btn.good{background:#d7f0dc;border-color:var(--ok);color:#1d5c31;opacity:1}
+.btn.wrong{background:#fbd9d9;border-color:var(--red)}
+.btn.opt{display:block;width:100%;text-align:left;margin:7px 0}
+.btn.glow{animation:glow 1.2s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(232,163,59,.45)}}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:1.5em;font-weight:bold;margin-top:8px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.q{font-size:1.1rem;font-weight:bold;margin-bottom:8px}
+.hint{color:var(--muted);font-size:.9rem}
+.concept{background:#fff3d6;border:2px solid #e8b44a;border-radius:14px;padding:10px 14px;margin-top:14px;animation:pop .4s}
+.trap{background:#fdecec;border-left:6px solid var(--red);border-radius:10px;padding:8px 12px;margin-top:10px}
+.trap::before{content:"⚠️ 考試陷阱　";font-weight:bold;color:var(--red)}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.hero .big{font-size:1.2rem;background:#fff3d6;border-radius:12px;padding:12px;margin:10px auto;max-width:640px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s}
+.tile:hover{border-color:#d79b00;transform:translateY(-3px)}
+.tile .em{font-size:2.3rem}
+.tile .sub{color:var(--muted);font-size:.88rem}
+.bar{height:9px;background:#eee1cc;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#e8a33b,#c0622f);transition:width .3s}
+.chhead{display:flex;align-items:center;gap:10px}
+.chhead .sub{color:var(--muted);font-size:.88rem}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 12px}
+.dots i{width:22px;height:8px;border-radius:9px;background:#e4d7c3}
+.dots i.d{background:#9bcfa8}.dots i.c{background:#e8a33b}
+.play{display:grid;grid-template-columns:1fr 410px;gap:16px;align-items:start}
+.mapcol{position:sticky;top:64px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:300px}
+.navrow{display:flex;justify-content:space-between;margin-top:12px}
+@media(max-width:860px){.play{grid-template-columns:1fr}.mapcol{position:static;order:-1}.mapcol svg{max-height:46vh}body{font-size:16px}}
+svg.map{width:100%;display:block;margin:0 auto}
+.map .island{fill:#f1e6cf;stroke:#a88a5e;stroke-width:2}
+.map text{font-family:inherit}
+.ml{font-size:12px;font-weight:bold;paint-order:stroke;stroke:#fffdf5;stroke-width:3px}
+.ml.base{font-size:13.5px;fill:#6f5f4b;font-weight:bold}
+.ly{opacity:0;transition:opacity .7s;pointer-events:none}
+.ly.on{opacity:1}
+.hs{cursor:pointer}
+.hs circle{fill:#fff;stroke:#8a5a2b;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pulse 1.4s infinite}
+.hs.sel circle{fill:#ffd36b}
+.hs.ok circle{fill:#2f8a4c;stroke:#fff;animation:none}
+.hs.no circle{fill:#c23b3b;animation:none}
+.hs text{font-size:13px;font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:3.5px;fill:#5b3d23}
+@keyframes pulse{50%{transform:scale(1.3)}}
+.say{display:flex;gap:10px;margin:10px 0;animation:pop .35s}
+.av{font-size:2rem;line-height:1;flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#fff1d6;display:flex;align-items:center;justify-content:center}
+.bub{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 12px}
+.bub b:first-child{color:#8a5a2b;font-size:.9rem}
+.alist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:500px){.alist{grid-template-columns:1fr}}
+.acard{border:2px solid #b89a72;border-radius:12px;padding:8px 10px;cursor:pointer;background:#fff}
+.acard small{display:block;color:var(--muted);line-height:1.5}
+.acard.sel{background:#ffe8a8;border-color:#d79b00}
+.acard.done{background:#d7f0dc;border-color:var(--ok);cursor:default}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;background:#fff;border:2px solid #b89a72;margin:4px;cursor:pointer;user-select:none}
+.chip.sel{background:#ffe8a8;border-color:#d79b00}
+.chip.placed{background:#d7f0dc;border-color:var(--ok);cursor:default}
+.bins{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.bin{flex:1 1 180px;min-height:90px;border:3px dashed #c9b08a;border-radius:14px;padding:8px;cursor:pointer;background:#fffaf1}
+.bin h4{margin:0 0 4px;font-size:.98rem;text-align:center}
+.cloze{background:#fff;border-radius:12px;padding:12px;line-height:2.3;border:1px solid var(--line)}
+.blank{display:inline-block;min-width:70px;border-bottom:3px solid #b89a72;text-align:center;padding:0 6px;color:transparent}
+.blank.cur{background:#fff1c2;border-color:#d79b00}
+.blank.fill{color:var(--ok);font-weight:bold;border-color:var(--ok)}
+.ship{font-size:2.4rem;text-align:center;animation:sail 2s ease-in-out infinite}
+@keyframes sail{50%{transform:translateY(-6px) rotate(-3deg)}}
+.goods{display:flex;flex-wrap:wrap;gap:8px}
+.good-item{border:2px solid #b89a72;border-radius:12px;padding:8px 12px;cursor:pointer;background:#fff;text-align:center;min-width:100px}
+.good-item.sel{background:#ffe8a8;border-color:#d79b00}
+.good-item.no{background:#eee;color:#999;border-color:#ccc}
+.good-item small{display:block;color:var(--muted)}
+.scaleWrap{text-align:center}
+input[type=range]{width:100%;accent-color:#c0622f;height:30px}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.kc{perspective:800px;height:150px;cursor:pointer}
+.kin{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.kc.on .kin{transform:rotateY(180deg)}
+.kf,.kb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center}
+.kf{background:linear-gradient(135deg,#fff3d6,#ffe2a8);border:2px solid #e0b85a;font-weight:bold;font-size:1.05rem;flex-direction:column}
+.kf small{font-weight:normal;color:var(--muted);font-size:.75rem}
+.kb{background:#fff;border:2px solid #8a5a2b;transform:rotateY(180deg);font-size:.86rem;line-height:1.55}
+.kc.lock .kf{background:#eee;border-color:#ccc;color:#999}
+.flash{max-width:460px;margin:0 auto}
+.flash .kc{height:240px}
+.flash .kf{font-size:1.6rem}
+.flash .kb{font-size:1.05rem}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;font-size:.97rem}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:9px 10px;vertical-align:top}
+table.cmp th{background:#8a5a2b;color:#fff}
+table.cmp td.h{background:#f6ecdc;font-weight:bold;white-space:nowrap}
+td.hide{background:repeating-linear-gradient(45deg,#f3e7d3,#f3e7d3 8px,#efe0c8 8px,#efe0c8 16px);cursor:pointer;color:transparent;position:relative}
+td.hide::after{content:"想好了再點 👆";color:#9a7a55;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.ev{padding:3px 8px;border-radius:8px;color:#b9a991;cursor:pointer}
+.ev.on{color:var(--ink)}
+.ev.now{background:#fff1c2;font-weight:bold}
+.yr{font-size:1.6rem;font-weight:bold;text-align:center;color:#8a5a2b}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:#5b3d23;color:#fff;padding:10px 22px;border-radius:999px;font-weight:bold;transition:.35s;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+.exp{background:#f4f8ef;border-radius:10px;padding:10px 12px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.chain .st{background:#d7f0dc;border:2px solid var(--ok);border-radius:10px;padding:4px 10px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:middle}
+</style>
+</head>
+<body>
+<header><div class="hrow"><h1 id="goHome">📜 第5課　清帝國時期的農商發展</h1><button class="pill" id="cardBtn">🃏 知識卡</button></div></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+/* ================= 共用工具 ================= */
+const $=id=>document.getElementById(id);
+const app=$('app');
+function mk(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function bad(e){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
+const tq=[];let tBusy=false;
+function toast(t){tq.push(t);if(!tBusy)nextToast()}
+function nextToast(){if(!tq.length){tBusy=false;return}tBusy=true;const e=$('toast');e.textContent=tq.shift();e.classList.add('show');setTimeout(()=>{e.classList.remove('show');setTimeout(nextToast,350)},1700)}
+let prog={sc:{},cards:{},quiz:0};
+try{const p=JSON.parse(localStorage.getItem('h5_l5v2')||'null');if(p)prog=Object.assign(prog,p)}catch(e){}
+function save(){try{localStorage.setItem('h5_l5v2',JSON.stringify(prog))}catch(e){}}
+
+/* ================= 知識卡 ================= */
+const CARDS={
+ c_why:{t:'移民來臺原因',c:1,b:'十八世紀以後，中國大陸<b>人口增加、糧食短缺</b>，福建、廣東居民為了謀生來臺開墾。'},
+ c_dir:{t:'漢人拓墾方向',c:1,b:'<b>由南往北，再由西至東</b>（荷治、鄭氏在臺南→康熙西南部→雍正中部→乾隆北部→嘉慶宜蘭）。'},
+ c_land:{t:'取得土地的方法',c:1,b:'向<b>原住民承租</b>土地，或向<b>政府申請墾照</b>。'},
+ c_hezi:{t:'合資開墾',c:1,b:'開墾需要<b>龐大資金</b>，所以大多<b>合資</b>共同拓墾。清代土地開發主要靠民間。'},
+ c_canal:{t:'水圳的影響',c:1,b:'水稻需要灌溉，多人合資興建水圳 → <b>擴大拓墾範圍</b>、<b>提高米糖產量</b>。'},
+ c_bapu:{t:'八堡圳',c:1,b:'康熙・施世榜・<b>彰化平原</b><br>清代<b>灌溉面積最大</b>的水圳'},
+ c_mao:{t:'猫霧捒圳',c:1,b:'雍正・張達京・<b>臺中盆地</b><br><b>漢人與原住民合力開鑿、共享水源</b>'},
+ c_liu:{t:'瑠公圳',c:1,b:'乾隆・郭錫瑠父子・<b>臺北盆地</b><br>臺北地區最重要的灌溉渠道'},
+ c_cao:{t:'曹公圳',c:1,b:'道光・鳳山知縣曹謹・<b>高雄地區</b><br><b>官方主導</b>興建'},
+ c_trade:{t:'開港前兩岸貿易',c:2,b:'臺灣米糖豐收、但<b>缺乏手工業</b> → 以<b>米、糖</b>換中國大陸的<b>紡織品、藥材</b>等日用品。'},
+ c_ferry:{t:'對渡港口',c:2,b:'最早只開放<b>鹿耳門↔廈門</b>，並設官管理；後來陸續開放<b>鹿港</b>↔蚶江、<b>八里坌</b>↔五虎門（福州）。'},
+ c_jiao:{t:'行郊',c:2,b:'商人組織，<b>維護利益、避免惡性競爭</b>。<br>依貿易地命名：泉郊、廈郊<br>依商品命名：糖郊、布郊'},
+ c_yifu:{t:'一府二鹿三艋舺',c:2,b:'府城（臺南）、鹿港、艋舺（萬華）因對渡貿易而繁榮 → 反映<b>由南向北</b>的開拓歷程。'},
+ c_open:{t:'開港通商',c:3,b:'十九世紀中期，清帝國在<b>英法聯軍</b>戰敗，<b>被迫</b>開放<b>淡水、雞籠、安平、打狗</b>。'},
+ c_yh:{t:'洋行',c:3,b:'外國商人在港口設立的商行，靠<b>資金與運輸</b>優勢主導臺灣進出口。例：英商德記洋行。'},
+ c_imp:{t:'開港後進出口',c:3,b:'進口：<b>鴉片、紡織品</b><br>出口：<b>茶、糖、樟腦</b><br>銷往日本、東南亞、歐美'},
+ c_tea:{t:'茶',c:3,b:'產地<b>北部</b>・由<b>淡水</b>出口<br>開港後<b>最大宗</b>輸出品<br>大稻埕是加工與集散地'},
+ c_sugar:{t:'糖',c:3,b:'產地<b>南部</b>・由<b>安平、打狗</b>出口<br><b>歷史最悠久</b>的外銷品，開港後擴及國際'},
+ c_camphor:{t:'樟腦',c:3,b:'產地<b>中、北部</b>山區・由<b>淡水</b>出口<br>產量曾居<b>世界第一</b>・在腦寮提煉'},
+ c_north:{t:'經濟重心北移',c:3,b:'茶、樟腦大量外銷 → 中北部近山城鎮興起、<b>大稻埕</b>崛起 → 經濟重心<b>由南部移到北部</b>。'},
+ c_surplus:{t:'出超',c:3,b:'<b>出口值＞進口值</b>。臺灣從<b>1878年</b>起出超，顯示對外貿易大幅成長。'}
+};
+const CIDS=Object.keys(CARDS);
+function unlock(id){if(CARDS[id]&&!prog.cards[id]){prog.cards[id]=1;save();toast('🃏 獲得知識卡：'+CARDS[id].t);updHead()}}
+function updHead(){$('cardBtn').textContent='🃏 知識卡 '+Object.keys(prog.cards).length+'/'+CIDS.length}
+function cardHTML(id,lock){const c=CARDS[id];return lock?`<div class="kc lock"><div class="kin"><div class="kf">🔒<small>第${c.c}章可解鎖</small></div></div></div>`:`<div class="kc" onclick="this.classList.toggle('on')"><div class="kin"><div class="kf">${c.t}<small>點我翻面</small></div><div class="kb"><div>${c.b}</div></div></div></div>`}
+
+/* ================= 活地圖 ================= */
+const ISLAND="M196,16 L214,22 L226,30 L240,40 L252,52 L246,66 L238,82 L236,100 L232,125 L226,160 L220,200 L212,240 L202,280 L190,320 L176,360 L160,400 L144,436 L132,468 L122,452 L114,420 L100,396 L86,376 L76,350 L68,325 L60,295 L58,265 L64,235 L78,205 L92,175 L106,145 L120,118 L138,92 L156,66 L172,44 Z";
+const FJCOAST="M0,0 L96,0 L88,30 L100,60 L84,95 L98,130 L82,165 L94,200 L74,240 L86,280 L62,330 L70,390 L48,440 L40,480 L0,480 Z";
+const P={'府城':[82,322],'安平':[58,334],'鹿耳門':[56,312],'打狗':[80,382],'鹿港':[74,206],'八里坌':[156,60],'淡水':[164,40],'雞籠':[226,30],'艋舺':[194,68],
+ '臺北盆地':[200,96],'臺中盆地':[112,182],'彰化平原':[92,238],'高雄地區':[104,384],'北部丘陵':[178,114],'中北部山區':[140,148],'南部平原':[104,346]};
+const FJP={'五虎門（福州）':[66,46],'蚶江（泉州）':[72,152],'廈門':[64,214]};
+const LEFT=new Set(['淡水','八里坌','鹿耳門','安平','打狗','鹿港','彰化平原']);
+function pt(n){return FJP[n]||[P[n][0]+110,P[n][1]]}
+const FERRY={'鹿耳門':'廈門','鹿港':'蚶江（泉州）','八里坌':'五虎門（福州）'};
+const ly=(id,inner)=>`<g class="ly" data-id="${id}">${inner}</g>`;
+const lbl=(x,y,t,c,a)=>`<text class="ml" x="${x}" y="${y}" fill="${c||'#3b2f25'}" text-anchor="${a||'start'}">${t}</text>`;
+const REG=[[72,330,30,30,'#7b4b94'],[80,345,40,55,'#b5517a'],[80,300,55,105,'#d9822b'],[100,205,48,48,'#d4b62c'],[155,90,70,62,'#6aa84f'],[236,95,26,28,'#3d85c6']];
+const BASE=[['臺北',200,56,1],['新竹',122,116,1,'end'],['臺中',106,186,1,'end'],['彰化',100,227,1],['嘉義',86,272,1],['臺南',96,316,1],
+ ['屏東',114,404,1],['宜蘭',236,110,1],['花蓮',212,232,1],['臺東',182,352,1],['澎湖',4,300,1,'end']];
+const DISP={'雞籠':'雞籠(基隆)','打狗':'打狗(高雄)','府城':'府城(臺南)','艋舺':'艋舺(萬華)','八里坌':'八里坌(八里)'};
+const ERA=[['荷治',60,346],['鄭氏',86,396],['康熙',72,262],['雍正',124,204],['乾隆',168,78],['嘉慶',236,92]];
+const MAP={vis:new Set()};
+(function buildMap(){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 420 480');svg.setAttribute('class','map');
+  let tw='<g clip-path="url(#clipIs)">'+REG.map((r,i)=>ly('reg'+i,`<ellipse cx="${r[0]}" cy="${r[1]}" rx="${r[2]}" ry="${r[3]}" fill="${r[4]}" opacity=".7"/>`)).join('')+'</g>';
+  /* 常駐現代地名（幫助記憶位置） */
+  tw+=BASE.map(b=>(b[3]?`<circle cx="${b[1]}" cy="${b[2]}" r="2.6" fill="#8a7a66"/>`:'')+`<text class="ml base" x="${b[1]+(b[4]==='end'?-5:5)}" y="${b[2]+4}" text-anchor="${b[4]||'start'}">${b[0]}</text>`).join('');
+  /* 拓墾時期標籤（只在拓墾關卡出現） */
+  tw+=ERA.map((e,i)=>ly('era'+i,`<text x="${e[1]}" y="${e[2]}" style="font-size:15px;font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:4px" fill="${REG[i][4]}">${e[0]}</text>`)).join('');
+  const CN={'八堡':[92,238],'猫霧捒':[112,182],'瑠公':[200,96],'曹公':[104,384]};
+  for(const k in CN){const [x,y]=CN[k];tw+=ly('canal_'+k,`<path d="M${x-14},${y} q7,-9 14,0 t14,0" stroke="#1f6fb5" stroke-width="4" fill="none" stroke-linecap="round"/>`+lbl(x+18,y+5,'💧'+k+'圳','#1f5f99'))}
+  const badge=(x,y,t)=>`<rect x="${x}" y="${y-13}" width="${[...t].reduce((w,c)=>w+(c.charCodeAt(0)>255?12.5:6.5),10)}" height="19" rx="9" fill="#b98a1d"/><text x="${x+5}" y="${y+1}" style="font-size:12px;font-weight:bold" fill="#fff">${t}</text>`;
+  tw+=ly('city1',badge(90,326,'一府 府城(臺南)'))+ly('city2',badge(84,212,'二鹿 鹿港'))+ly('city3',badge(204,72,'三艋舺(萬華)'));
+  [['淡水',164,40,'end'],['雞籠',226,30,'start'],['安平',58,334,'end'],['打狗',80,382,'end']].forEach(p=>tw+=ly('port_'+p[0],`<text x="${p[1]}" y="${p[2]+5}" text-anchor="middle" style="font-size:15px">⚓</text>`+lbl(p[3]==='end'?p[1]-10:p[1]+10,p[2]+5,DISP[p[0]]||p[0],'#8a3b12',p[3])));
+  tw+=ly('prod_tea',`<text x="166" y="132" style="font-size:20px">🍵</text>`+lbl(188,130,'茶','#4f7a3a'));
+  tw+=ly('prod_camphor',`<text x="146" y="166" style="font-size:20px">🪵</text>`+lbl(168,164,'樟腦','#3d6f9c'));
+  tw+=ly('prod_sugar',`<text x="94" y="364" style="font-size:20px">🍬</text>`+lbl(116,360,'糖','#c0622f'));
+  tw+=ly('towns',[['大溪',160,84],['關西',146,100],['大湖',124,124],['東勢',140,166],['集集',132,256]].map(t=>`<circle cx="${t[1]}" cy="${t[2]}" r="3" fill="#4f7a3a"/>`+`<text class="ml" x="${t[1]+5}" y="${t[2]+4}" fill="#2f5a22" style="font-size:10px">${t[0]}</text>`).join('')+`<circle cx="184" cy="52" r="4" fill="#c0622f"/>`+lbl(178,63,'大稻埕','#a0401a','end'));
+  tw+=ly('center_s',`<text x="112" y="302" style="font-size:22px">⭐</text>`+lbl(136,300,'經濟重心','#a0401a'));
+  tw+=ly('center_n',`<text x="214" y="124" style="font-size:22px">⭐</text>`+lbl(204,144,'經濟重心','#a0401a'));
+  let routes='';
+  for(const t in FERRY){const a=pt(t),b=pt(FERRY[t]);routes+=ly('route_'+t,`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#c0622f" stroke-width="3.5" stroke-dasharray="9 5"/><text x="${(a[0]+b[0])/2-9}" y="${(a[1]+b[1])/2+6}" style="font-size:18px">⛵</text>`)}
+  svg.innerHTML=`<defs><clipPath id="clipIs"><path d="${ISLAND}"/></clipPath></defs>
+   <rect width="420" height="480" fill="#d6e8f2" rx="12"/>
+   <path d="${FJCOAST}" fill="#e6dcc6" stroke="#a88a5e" stroke-width="2"/>
+   <text x="16" y="300" style="font-size:16px;font-weight:bold" fill="#8a6a40">福建</text>
+   ${[['福州',30,40],['泉州',36,146],['廈門',30,208],['漳州',24,250]].map(c=>`<circle cx="${c[1]}" cy="${c[2]}" r="2.6" fill="#8a7a66"/><text class="ml base" x="${c[1]-5}" y="${c[2]+4}" text-anchor="end">${c[0]}</text>`).join('')}
+   <text x="104" y="420" style="font-size:13px" fill="#6a8aa0">臺灣海峽</text>
+   <text x="372" y="470" style="font-size:12px" fill="#6a8aa0">N↑</text>
+   <g transform="translate(110,0)"><path class="island" d="${ISLAND}"/>${tw}</g>${routes}<g id="hot"></g>`;
+  MAP.svg=svg;
+})();
+function refreshMap(){MAP.svg.querySelectorAll('.ly').forEach(g=>g.classList.toggle('on',MAP.vis.has(g.dataset.id)))}
+function showL(ids){ids.forEach(i=>MAP.vis.add(i));refreshMap()}
+function hideL(ids){ids.forEach(i=>MAP.vis.delete(i));refreshMap()}
+function hotClear(){MAP.svg.querySelector('#hot').innerHTML=''}
+function hot(names,cb){
+  const g=MAP.svg.querySelector('#hot');
+  g.innerHTML=names.map(n=>{const [x,y]=pt(n);const L=LEFT.has(n);return `<g class="hs" data-n="${n}"><circle cx="${x}" cy="${y}" r="9"/><text x="${L?x-13:x+13}" y="${y+5}" text-anchor="${L?'end':'start'}">${DISP[n]||n}</text></g>`}).join('');
+  const nodes={};
+  g.querySelectorAll('.hs').forEach(nd=>{nodes[nd.dataset.n]=nd;nd.addEventListener('click',()=>cb(nd.dataset.n,nd))});
+  return nodes;
+}
+function flash(nd){nd.classList.add('no');setTimeout(()=>nd.classList.remove('no'),800)}
+
+/* ================= 故事章節 ================= */
+const CH=[
+{t:'第一章　阿福渡海開墾',s:'5-1 農業發展',e:'🌾',who:'第一代・阿福',scenes:[
+ {type:'talk',lines:[['📜','旁白','西元 1720 年代，福建泉州的一個小村子。'],['👨‍🌾','阿福','唉……村子裡的人越來越多，田就那幾塊，今年的米又不夠吃了。'],['👵','阿福娘','聽說海的對面有個叫「臺灣」的地方，還有很多沒人開墾的土地呢！'],['📜','旁白','👉 旁邊（手機在上面）是我們的<b>活地圖</b>：左邊是福建，右邊是臺灣。故事進行時，地圖會跟著改變喔！']]},
+ {type:'choice',q:'🤔 如果你是阿福，你會怎麼做？',opts:[
+   {t:'⛵ 冒險渡海，到臺灣開墾',ok:1,fb:'沒錯！當時很多福建、廣東人都這麼做。'},
+   {t:'🏠 留在家鄉，等官府發米',ok:0,fb:'人口一直增加、糧食一直不夠，等下去全家都會餓肚子……'},
+   {t:'🏯 搬去北京找工作',ok:0,fb:'北京離泉州太遠了。泉州靠海，看看海的對面吧！'}],
+  concept:'<b>移民來臺原因</b>：十八世紀以後，中國大陸<b>人口增加、糧食短缺</b>，<b>福建、廣東</b>居民為了謀生，渡海來臺開墾。',card:'c_why'},
+ {type:'talk',lines:[['📜','旁白','阿福到了臺灣，發現在他之前，已經有很多漢人來開墾了。'],['🧓','老鄉親','你來得晚啦！我帶你看看漢人是怎麼一路開墾過來的。']]},
+ {type:'expand',reveal:['reg0','reg1','reg2','reg3','reg4','reg5'],concept:'漢人在臺灣的拓墾順序：<b>由南往北，再由西至東</b>。',card:'c_dir'},
+ {type:'choice',multi:1,q:'🏞️ 阿福想要一塊地來種田。他可以用哪些「合法」方法取得土地？',opts:[
+   {t:'向原住民承租土地',ok:1},{t:'向政府申請「墾照」',ok:1},
+   {t:'直接把原住民趕走',ok:0,fb:'這樣會引發衝突，也不合法！'},
+   {t:'向荷蘭人購買',ok:0,fb:'現在是清帝國時期，荷蘭人早就離開臺灣了！'}],
+  concept:'取得土地的兩種方法：<b>向原住民承租</b>，或<b>向政府申請墾照</b>。',card:'c_land'},
+ {type:'choice',q:'💰 開墾要買農具、買牛、請工人、蓋房子……要花一大筆錢！阿福一個人付不起，怎麼辦？',opts:[
+   {t:'找幾個同鄉一起出錢、一起開墾',ok:1,fb:'聰明！大家一起出錢、一起分收成，這就叫「合資」。'},
+   {t:'向清廷申請補助',ok:0,fb:'清代臺灣的土地開發主要靠「民間」自己努力，官府不太出錢喔。'},
+   {t:'放棄，回泉州老家',ok:0,fb:'都渡海過來了，別放棄！一個人的錢不夠，那很多人呢？'}],
+  concept:'開墾土地需要<b>龐大資金</b>，所以大多採<b>合資</b>方式共同拓墾。',card:'c_hezi'},
+ {type:'choice',q:'🌱 田開好了！阿福要種當時最重要的作物——<b>水稻</b>。種水稻最大的難題是什麼？',opts:[
+   {t:'💧 需要大量而穩定的水來灌溉',ok:1,fb:'對！光靠下雨不穩定，必須想辦法把溪水引到田裡。'},
+   {t:'☀️ 需要很多陽光',ok:0,fb:'臺灣陽光很充足，這不是問題。'},
+   {t:'❄️ 怕冬天下雪',ok:0,fb:'臺灣平原幾乎不下雪喔！想想「水」稻這個名字。'}],
+  concept:'早期農業以<b>水稻</b>最重要 → 需要灌溉 → 開墾者常<b>多人合資</b>興建<b>水圳</b>（引水灌溉的渠道）。'},
+ {type:'choice',q:'🤝 阿福想挖水圳，但水圳會經過附近的原住民部落。頭目說：「我們部落也需要水。」你會怎麼做？',opts:[
+   {t:'跟部落合作一起挖，大家共享水源',ok:1,fb:'這在歷史上真的發生過！'},
+   {t:'趁晚上偷偷挖，不讓他們知道',ok:0,fb:'這樣很容易引發衝突喔……'},
+   {t:'乾脆不挖了',ok:0,fb:'沒有水，稻子就長不起來了！'}],
+  concept:'臺中盆地的<b>猫霧捒圳</b>（唸作「貓霧束」，張達京主持）就是<b>漢人與原住民合力開鑿、共享水源</b>的例子。',card:'c_mao'},
+ {type:'assign',q:'🗺️ 水圳工程師任務：讀線索卡，把四條水圳放到地圖上正確的地方！<br><span class="hint">先點一張卡片，再點地圖上的閃爍圓點。</span>',
+  points:['臺北盆地','臺中盆地','彰化平原','高雄地區'],uniq:1,
+  items:[{n:'八堡圳',clue:'康熙年間・施世榜・灌溉彰化平原・清代灌溉面積最大',ans:['彰化平原'],layer:'canal_八堡'},
+   {n:'猫霧捒圳',clue:'雍正年間・張達京・灌溉臺中盆地・漢人與原住民合作',ans:['臺中盆地'],layer:'canal_猫霧捒'},
+   {n:'瑠公圳',clue:'乾隆年間・郭錫瑠父子・臺北地區最重要的灌溉渠道',ans:['臺北盆地'],layer:'canal_瑠公'},
+   {n:'曹公圳',clue:'道光年間・鳳山知縣曹謹・灌溉高雄地區・官方主導',ans:['高雄地區'],layer:'canal_曹公'}],
+  reveal:['canal_八堡','canal_猫霧捒','canal_瑠公','canal_曹公'],cards:['c_bapu','c_liu','c_cao'],
+  concept:'由北到南：<b>瑠公（臺北）→ 猫霧捒（臺中）→ 八堡（彰化）→ 曹公（高雄）</b><br>照朝代：八堡（康熙）→ 猫霧捒（雍正）→ 瑠公（乾隆）→ 曹公（道光）',
+  trap:'水圳大多是<b>民間合資</b>，只有<b>曹公圳</b>是<b>官方主導</b>（「曹公」是官老爺）；<b>原漢合作</b>的是<b>猫霧捒圳</b>；<b>灌溉面積最大</b>的是<b>八堡圳</b>。'},
+ {type:'choice',multi:1,q:'🌾 水圳蓋好了！你覺得會帶來哪些改變？',opts:[
+   {t:'可以開墾的範圍變大了',ok:1},{t:'米、糖等作物產量提高',ok:1},
+   {t:'茶葉大量外銷到美國',ok:0,fb:'這是一百多年後「開港通商」的事，第三章才會出現！'},
+   {t:'臺灣蓋了很多紡織工廠',ok:0,fb:'臺灣這時還缺乏手工業喔（第二章會用到這個線索）。'}],
+  concept:'水圳的影響：<b>擴大拓墾範圍、提高米糖產量</b>。米糖越來越多，吃不完怎麼辦？👉 第二章揭曉！',card:'c_canal'},
+ {type:'cloze',q:'✍️ 第一章總複習：把正確的詞放進空格（點下面的詞卡，會依序填入黃色的格子）',
+  text:'十八世紀以後，中國大陸{人口增加}、糧食短缺，福建、廣東居民來臺開墾。開墾需要龐大資金，所以多採{合資}方式。漢人的拓墾方向是由{南}往北、由西至東。為了灌溉水稻，人們興建{水圳}，例如漢人與原住民合作的{猫霧捒圳}，以及官方主導的{曹公圳}。',
+  extra:['開港通商','八堡圳','北','洋行']}
+]},
+{t:'第二章　阿財跑船做生意',s:'5-2 臺灣與中國的貿易',e:'⛵',who:'第二代・阿財',scenes:[
+ {type:'talk',show:['center_s'],lines:[['📜','旁白','西元 1780 年代，阿福的兒子阿財長大了。'],['🧑','阿財','爹！倉庫裡的米和糖堆到天花板，全家吃都吃不完！'],['👨‍🌾','阿福','可是你娘的衣服破了沒布可補，隔壁阿伯生病也買不到藥……臺灣幾乎沒有做布、做藥的<b>手工業</b>啊。'],['🧑','阿財','那我把米、糖載到對岸去賣，再換布和藥材回來！'],['📜','旁白','注意地圖上的 ⭐：這時候臺灣最熱鬧、最有錢的地方（經濟重心）在<b>南部的府城</b>。']]},
+ {type:'voyage',concept:'<b>開港前的兩岸貿易</b>：臺灣米糖豐收、但<b>缺乏手工業</b> → 以<b>米、糖</b>換取中國大陸的<b>紡織品、藥材</b>等日用品。<br>而且船<b>不能隨便開</b>，只能走清廷指定的<b>對渡港口</b>，並設官管理（方便徵稅、稽查）。',card:'c_trade'},
+ {type:'routes',reveal:['route_鹿耳門','route_鹿港','route_八里坌'],card:'c_ferry',
+  concept:'清廷<b>最早</b>只開放<b>鹿耳門 ↔ 廈門</b>（1684年）。後來貿易量和移民增加，陸續開放<b>鹿港</b>（↔蚶江）、<b>八里坌</b>（↔五虎門）。'},
+ {type:'choice',q:'📉 碼頭上好多商人都在賣米。大家為了搶客人一直降價，越賣越便宜，最後誰都賺不到錢。怎麼辦？',opts:[
+   {t:'商人們組成團體，一起訂規矩、互相照顧',ok:1,fb:'對！這種商人團體就叫「行郊」。'},
+   {t:'把別人的船弄沉',ok:0,fb:'這是犯罪啦！'},
+   {t:'繼續降價，看誰撐得久',ok:0,fb:'這就是「惡性競爭」，大家都會虧錢。'}],
+  concept:'商人為了<b>維護利益、避免惡性競爭</b>，成立<b>「行郊」</b>組織。',card:'c_jiao',
+  trap:'<b>行郊</b>（開港<b>前</b>，臺灣商人）≠ <b>洋行</b>（開港<b>後</b>，外國商人）。只差一個字，最常考！'},
+ {type:'sort',q:'🏷️ 行郊的名字有兩種取法。把這些郊分到正確的箱子（先點郊，再點箱子）',
+  bins:['📍 用「貿易地」命名（早期）','📦 用「商品」命名（後來）'],
+  items:[['泉郊',0,'泉郊：專門跟泉州做生意。'],['廈郊',0,'廈郊：專門跟廈門做生意。'],['糖郊',1,'糖郊：經營糖的商人。'],['布郊',1,'布郊：經營布的商人。']]},
+ {type:'choice',q:'🧑 阿財專門把米載到<b>泉州</b>去賣。他最可能加入哪一個組織？',opts:[
+   {t:'泉郊',ok:1,fb:'對！跟泉州做生意 → 泉郊。'},{t:'糖郊',ok:0,fb:'糖郊是經營「糖」的商人，阿財賣的是米，而且題目重點是「泉州」。'},
+   {t:'布郊',ok:0,fb:'布郊是經營「布」的商人。'},{t:'德記洋行',ok:0,fb:'洋行是開港後「外國人」的商行，現在還沒開港喔！'}]},
+ {type:'pick',ordered:1,q:'🏙️ 靠近對渡港口的城市越來越熱鬧，大家流傳一句話：「<b>一府、二鹿、三艋舺</b>」。<br>請在地圖上<b>依序</b>點出：一府（府城）→ 二鹿（鹿港）→ 三艋舺',
+  targets:['府城','鹿港','艋舺'],decoys:{'淡水':'淡水不是這句諺語裡的城市喔！','打狗':'打狗（高雄）不在這句諺語裡。','安平':'安平在府城旁邊，但諺語說的是「府城」。'},
+  layers:{'府城':'city1','鹿港':'city2','艋舺':'city3'},reveal:['city1','city2','city3'],orderHint:'照「一、二、三」的順序點。'},
+ {type:'choice',q:'🔍 看看地圖：一府 → 二鹿 → 三艋舺，排列方向是？這代表什麼？',opts:[
+   {t:'由南向北，代表臺灣由南向北的開拓歷程',ok:1,fb:'完全正確！跟第一章的拓墾方向一樣。'},
+   {t:'由北向南，代表移民從北部登陸',ok:0,fb:'再看一次地圖，府城在哪裡？艋舺在哪裡？'},
+   {t:'由南向北，代表經濟重心北移',ok:0,fb:'方向對了，但「經濟重心北移」是開港後茶與樟腦造成的（第三章）。這裡是開港前的「開拓歷程」。'}],
+  concept:'「一府二鹿三艋舺」：府城（臺南）、鹿港、艋舺（今臺北萬華）→ 反映<b>臺灣由南向北的開拓歷程</b>。',card:'c_yifu',
+  trap:'艋舺<b>不是</b>對渡港口！北部的對渡港口是<b>八里坌</b>，艋舺是因此繁榮的城市。'},
+ {type:'cloze',q:'✍️ 第二章總複習：把正確的詞放進空格',
+  text:'臺灣缺乏手工業，商人用{米、糖}換取中國大陸的{紡織品、藥材}。商人為了避免惡性競爭，組成{行郊}，例如跟泉州做生意的{泉郊}。清廷最早只開放{鹿耳門}與廈門對渡。「一府二鹿三艋舺」反映臺灣由{南向北}的開拓歷程。',
+  extra:['茶、樟腦','鴉片','洋行','糖郊','淡水','北向南']}
+]},
+{t:'第三章　阿旺北上大稻埕',s:'5-3 開港後的變遷',e:'🍵',who:'第三代・阿旺',scenes:[
+ {type:'talk',lines:[['📜','旁白','西元 1860 年代。清帝國在<b>英法聯軍</b>之役戰敗，被迫簽訂條約，開放臺灣港口和外國通商。'],['🎩','英國商人','Hello！我們要在臺灣開設「<b>洋行</b>」，把臺灣的商品賣到全世界！'],['👦','阿旺','我是阿財的孫子阿旺。外國人來了，臺灣會變成什麼樣子呢？']]},
+ {type:'pick',q:'⚓ 清廷被迫開放了<b>四個通商口岸</b>。在地圖上找出它們！<br><span class="hint">小心：有些是第二章的「對渡港口」或城市，是陷阱！</span>',
+  targets:['淡水','雞籠','安平','打狗'],decoys:{'鹿港':'鹿港是開港「前」的對渡港口！','鹿耳門':'鹿耳門是開港「前」的對渡港口（後來還淤塞了）。','八里坌':'八里坌是開港「前」的對渡港口！','艋舺':'艋舺是「三艋舺」的城市，不是通商口岸。'},
+  layers:{'淡水':'port_淡水','雞籠':'port_雞籠','安平':'port_安平','打狗':'port_打狗'},reveal:['port_淡水','port_雞籠','port_安平','port_打狗'],
+  okfb:{'雞籠':'雞籠＝今天的基隆','打狗':'打狗＝今天的高雄'},
+  concept:'開港四港：北部<b>淡水、雞籠</b>（基隆）＋ 南部<b>安平、打狗</b>（高雄）。口訣：「北邊淡雞、南邊安打」',card:'c_open'},
+ {type:'choice',multi:1,q:'🎩 換你當英國洋行老闆！你要從國外運哪些商品來臺灣賣？',opts:[
+   {t:'鴉片',ok:1},{t:'紡織品（布）',ok:1},
+   {t:'稻米',ok:0,fb:'臺灣自己的米多到吃不完，賣不出去的！'},
+   {t:'茶葉',ok:0,fb:'茶是臺灣要「賣出去」的商品，等一下就會用到！'}],
+  concept:'<b>洋行</b>：外國商人在港口設立的商行，靠<b>資金和運輸</b>優勢，<b>主導臺灣進出口貿易</b>（例：英商德記洋行）。<br>開港後主要<b>進口</b>：<b>鴉片、紡織品</b>。',card:'c_yh'},
+ {type:'assign',q:'🌱 洋行要在臺灣採購三樣明星商品。讀線索，找出它們的<b>產地</b>！<br><span class="hint">先點商品卡，再點地圖上的產區。</span>',
+  points:['北部丘陵','中北部山區','南部平原'],uniq:1,
+  items:[{n:'🍵 茶',clue:'種在北部的丘陵坡地上',ans:['北部丘陵'],layer:'prod_tea'},
+   {n:'🪵 樟腦',clue:'從中、北部山區的樟樹提煉，要在山上的「腦寮」加熱結晶',ans:['中北部山區'],layer:'prod_camphor'},
+   {n:'🍬 糖',clue:'南部平原種甘蔗製成，開港前就外銷很久了',ans:['南部平原'],layer:'prod_sugar'}],
+  reveal:['prod_tea','prod_camphor','prod_sugar'],concept:'茶在<b>北部</b>、樟腦在<b>中北部</b>山區、糖在<b>南部</b>。'},
+ {type:'assign',q:'🚢 商品要從哪個港口出口？把商品送到離產地最近的通商口岸！<br><span class="hint">糖可以從兩個港口出口，任選一個就對。</span>',
+  points:['淡水','雞籠','安平','打狗'],
+  items:[{n:'🍵 茶',clue:'產地：北部丘陵',ans:['淡水'],ok:'茶由淡水出口，是開港後<b>最大宗</b>的輸出品！',hint:'課本說茶和樟腦都從北部「淡水河口」的港出口喔！'},
+   {n:'🪵 樟腦',clue:'產地：中、北部山區',ans:['淡水'],ok:'樟腦也由淡水出口到歐美，產量曾居<b>世界第一</b>！',hint:'課本說茶和樟腦都從北部「淡水河口」的港出口喔！'},
+   {n:'🍬 糖',clue:'產地：南部平原',ans:['安平','打狗'],ok:'糖由安平、打狗出口，是<b>歷史最悠久</b>的外銷商品！',hint:'糖在南部，要找南部的港口。'}],
+  cards:['c_tea','c_camphor','c_sugar','c_imp'],
+  concept:'<b>茶</b>：北部・淡水・最大宗　<b>糖</b>：南部・安平打狗・最悠久　<b>樟腦</b>：中北部・淡水・世界第一<br>出口商品銷往<b>日本、東南亞、歐美</b>。',
+  trap:'「<b>最大宗</b>」是茶，「<b>最悠久</b>」是糖，常被互換來騙你！'},
+ {type:'chart',concept:'讀圖技巧：<b>最高、成長最快</b>的線 → 最大宗的<b>茶</b>；<b>一開始就有一定數量</b>的線 → 歷史悠久的<b>糖</b>。'},
+ {type:'talk',lines:[['👦','阿旺','我決定搬到北部！聽說淡水河邊的<b>大稻埕</b>到處都是茶行，需要很多揀茶工人。'],['🧑‍🦱','表哥','我要上山去<b>腦寮</b>煉樟腦！山上的小鎮也越來越熱鬧了。'],['📜','旁白','越來越多的人和錢，都往北部跑……']]},
+ {type:'choice',q:'🔮 預測一下：越來越多人和錢往北部跑，臺灣會發生什麼大變化？',opts:[
+   {t:'經濟重心由南部轉移到北部',ok:1,fb:'沒錯！看看地圖上的 ⭐ 搬家了！'},
+   {t:'南部變得比以前更繁榮',ok:0,fb:'南部的糖還在賣，但成長最快的茶和樟腦都在北部喔。'},
+   {t:'什麼都沒變',ok:0,fb:'茶葉是最大宗輸出品，賺最多錢的地方會不變嗎？'}],
+  reveal:['towns','center_n'],hide:['center_s'],
+  concept:'北部的<b>茶、樟腦</b>大量外銷 → 中北部<b>近山城鎮</b>興起（大溪、關西、集集…）＋淡水河岸的<b>大稻埕</b>成為茶葉加工、集散地 → <b>經濟重心由南部移到北部</b>。',card:'c_north'},
+ {type:'order',q:'🔁 把「北部崛起」的因果關係排出來（依序點）',
+  steps:['清帝國戰敗，被迫開港通商','洋行來臺，茶、樟腦大量外銷','中北部近山城鎮興起，大稻埕成為茶葉集散地','臺灣經濟重心由南部轉移到北部']},
+ {type:'surplus',card:'c_surplus',concept:'<b>出超</b>＝出口值＞進口值（賺進來的比花出去的多）。臺灣從 <b>1878 年</b>起出超，顯示對外貿易大幅成長。'},
+ {type:'cloze',q:'✍️ 第三章總複習：把正確的詞放進空格',
+  text:'清帝國在英法聯軍戰敗後，開放淡水、雞籠、安平、{打狗}。外國商人設立{洋行}，進口鴉片、紡織品，出口茶、糖、{樟腦}。其中{茶}是最大宗輸出品，帶動{大稻埕}興起，經濟重心由南移到{北部}。1878年起出口值大於進口值，稱為{出超}。',
+  extra:['鹿港','行郊','米','艋舺','入超','南部']}
+]}];
+
+/* ================= 場景渲染器 ================= */
+const R={};
+R.talk=(s,box,fin)=>{
+  let k=0;const wrap=mk('<div></div>');box.append(wrap);
+  const b=mk('<button class="btn main">▶ 繼續</button>');box.append(b);
+  function step(){const [a,n,t]=s.lines[k];wrap.append(mk(`<div class="say"><div class="av">${a}</div><div class="bub"><b>${n}</b><br>${t}</div></div>`));k++;if(k>=s.lines.length){b.remove();fin()}}
+  b.onclick=step;step();
+};
+R.choice=(s,box,fin)=>{
+  box.append(mk(`<div class="q">${s.q}</div>`));
+  if(s.multi)box.append(mk('<div class="hint">（可複選，選好按「確認」）</div>'));
+  const btns=shuffle(s.opts).map(o=>{const b=mk(`<button class="btn opt">${o.t}</button>`);b._o=o;box.append(b);return b});
+  const fb=mk('<div class="fb"></div>');
+  if(!s.multi){
+    let over=false;
+    btns.forEach(b=>b.onclick=()=>{if(over)return;
+      if(b._o.ok){over=true;b.classList.add('good');btns.forEach(x=>x.disabled=true);fb.className='fb ok';fb.innerHTML='✔ '+(b._o.fb||'答對了！');fin()}
+      else{b.classList.add('wrong');bad(b);fb.className='fb no';fb.innerHTML='✘ '+(b._o.fb||'再想想～')}});
+    box.append(fb);
+  }else{
+    btns.forEach(b=>b.onclick=()=>{if(!b.disabled){b.classList.toggle('sel');b.classList.remove('wrong')}});
+    const ck=mk('<button class="btn main">✔ 確認</button>');box.append(ck,fb);
+    ck.onclick=()=>{
+      const sel=btns.filter(b=>b.classList.contains('sel')),wrong=sel.filter(b=>!b._o.ok),miss=btns.filter(b=>b._o.ok&&!b.classList.contains('sel'));
+      if(!wrong.length&&!miss.length){btns.forEach(b=>{b.disabled=true;if(b._o.ok){b.classList.remove('sel');b.classList.add('good')}});ck.remove();fb.className='fb ok';fb.innerHTML='✔ 全部正確！';fin()}
+      else{wrong.forEach(b=>{b.classList.add('wrong');bad(b)});fb.className='fb no';fb.innerHTML=wrong.map(b=>'✘ 「'+b._o.t+'」：'+(b._o.fb||'不對喔')).join('<br>')+(miss.length?(wrong.length?'<br>':'')+'🔎 還有正確的選項沒選到喔！':'')}
+    };
+  }
+};
+R.expand=(s,box,fin)=>{
+  const E=[['荷治時期','漢人先在<b>臺南</b>一帶活動。'],['鄭氏時期','以臺南為中心，向南北擴展。'],['康熙朝','清帝國統治初期，<b>西南部平原</b>大幅開墾。'],['雍正朝','往<b>中部</b>（彰化、臺中）發展。'],['乾隆朝','開發<b>北部</b>（新竹、臺北）。'],['嘉慶朝','越過山區，進入東北部的<b>宜蘭</b>。']];
+  box.append(mk('<div class="q">⏳ 依序按下按鈕，看地圖上漢人開墾的範圍怎麼變化</div>'));
+  const bw=mk('<div></div>'),fb=mk('<div class="fb"></div>'),pq=mk('<div></div>');box.append(bw,fb,pq);
+  let k=0,guess=null;
+  const bs=E.map((e,i)=>{const b=mk(`<button class="btn"><i class="sw" style="background:${REG[i][4]}"></i>${i+1}. ${e[0]}</button>`);if(i>=3)b.disabled=true;
+    b.onclick=()=>{if(i!==k){bad(b);fb.className='fb no';fb.textContent='照時間順序，下一個是「'+E[k][0]+'」';return}
+      b.classList.add('good');b.disabled=true;showL(['reg'+i,'era'+i]);fb.className='fb';fb.innerHTML=e[0]+'：'+e[1];k++;
+      if(k===3)predict();
+      if(k===6){fb.className='fb ok';fb.innerHTML='🎉 '+(guess==='北'?'你猜對了！':'你猜的是「'+guess+'」，結果是往北！')+'漢人拓墾順序：<b>由南往北，再由西至東</b>。';fin()}};
+    bw.append(b);return b});
+  function predict(){
+    pq.innerHTML='';pq.append(mk('<div class="concept" style="background:#eef6ff;border-color:#7aa7d6">🤔 <b>先預測再驗證！</b>接下來的雍正、乾隆、嘉慶時期，你猜漢人會往哪裡開墾？</div>'));
+    [['往北部','北'],['往東部的花蓮臺東','東'],['回頭往南部','南']].forEach(o=>{const b=mk(`<button class="btn">${o[0]}</button>`);b.onclick=()=>{guess=o[1];pq.innerHTML='<div class="hint">你的預測：<b>'+o[0]+'</b>　👉 繼續按上面的按鈕驗證！</div>';bs.slice(3).forEach(x=>x.disabled=false)};pq.append(b)});
+  }
+};
+R.assign=(s,box,fin)=>{
+  box.append(mk(`<div class="q">${s.q}</div>`));
+  const list=mk('<div class="alist"></div>'),fb=mk('<div class="fb"></div>');box.append(list,fb);
+  let sel=null,n=0;
+  const cards=s.items.map(it=>{const c=mk(`<div class="acard"><b>${it.n}</b><small>${it.clue}</small></div>`);c._it=it;
+    c.onclick=()=>{if(c.classList.contains('done'))return;cards.forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;fb.className='fb';fb.textContent='👉 現在點地圖上的位置'};list.append(c);return c});
+  hot(s.points,(p,nd)=>{
+    if(!sel){fb.className='fb no';fb.textContent='先點一張卡片，再點地圖！';return}
+    const it=sel._it;
+    if(it.ans.includes(p)){sel.classList.remove('sel');sel.classList.add('done');sel.querySelector('b').innerHTML='✔ '+it.n+' → '+p;if(it.layer)showL([it.layer]);if(s.uniq)nd.classList.add('ok');
+      fb.className='fb ok';fb.innerHTML='✔ '+(it.ok||'放對了！');sel=null;n++;if(n===s.items.length)fin()}
+    else{flash(nd);bad(sel);fb.className='fb no';fb.innerHTML='✘ 不是這裡！'+(it.hint||'再讀一次卡片上的線索。')}
+  });
+};
+R.pick=(s,box,fin)=>{
+  box.append(mk(`<div class="q">${s.q}</div>`));
+  const got=mk('<div></div>'),fb=mk('<div class="fb"></div>');box.append(got,fb);
+  const done=new Set();let k=0;
+  hot(shuffle(s.targets.concat(Object.keys(s.decoys||{}))),(n,nd)=>{
+    if(done.has(n))return;
+    const isT=s.targets.includes(n);
+    if(isT&&(!s.ordered||s.targets[k]===n)){done.add(n);k++;nd.classList.add('ok');if(s.layers&&s.layers[n])showL([s.layers[n]]);
+      got.append(mk(`<span class="chip placed">${n}</span>`));fb.className='fb ok';fb.innerHTML='✔ '+((s.okfb&&s.okfb[n])||n+' 正確！')+' （'+done.size+'/'+s.targets.length+'）';
+      if(done.size===s.targets.length)fin()}
+    else{flash(nd);fb.className='fb no';fb.innerHTML='✘ '+(isT?'順序不對喔！'+(s.orderHint||''):s.decoys[n])}
+  });
+};
+R.voyage=(s,box,fin)=>{
+  const st=mk('<div></div>'),fb=mk('<div class="fb"></div>');box.append(mk('<div class="ship">⛵</div>'),st,fb);
+  let from=null;
+  function A(){
+    st.innerHTML='<div class="q">📦 步驟1／4：裝貨上船<br><span class="hint">看看阿財家的倉庫，點選要載去對岸賣的貨物，選好按「出發」。</span></div>';
+    const G=[['🌾','稻米','庫存：滿倉',1],['🍬','糖','庫存：滿倉',1],['🧵','布匹','庫存：0',0,'臺灣缺乏手工業，倉庫裡根本沒有布！這正是要去買的東西。'],['🌿','藥材','庫存：0',0,'臺灣幾乎沒有藥材可賣，這也是要去買的東西！']];
+    const w=mk('<div class="goods"></div>');st.append(w);
+    const items=G.map(g=>{const d=mk(`<div class="good-item"><div style="font-size:1.8rem">${g[0]}</div>${g[1]}<small>${g[2]}</small></div>`);
+      d.onclick=()=>{if(!g[3]){d.classList.add('no');bad(d);fb.className='fb no';fb.textContent='✘ '+g[4];return}d.classList.toggle('sel');fb.textContent=''};w.append(d);return d});
+    const go=mk('<button class="btn main">⛵ 出發！</button>');st.append(go);
+    go.onclick=()=>{const n=items.filter(d=>d.classList.contains('sel')).length;if(n<2){fb.className='fb no';fb.textContent='倉庫裡「滿倉」的東西都可以載喔，再看看！';return}fb.className='fb ok';fb.textContent='✔ 米、糖裝船完成！';B()};
+  }
+  function B(){
+    st.innerHTML='<div class="q">⚓ 步驟2／4：選擇出發港口<br><span class="hint">在地圖上點一個<b>臺灣</b>的港口（三個都可以）。</span></div>';
+    hot(['鹿耳門','鹿港','八里坌'],n=>{from=n;fb.className='fb ok';fb.textContent='✔ 從 '+n+' 出發！';C()});
+  }
+  function C(){
+    st.innerHTML=`<div class="q">🧭 步驟3／4：選擇目的地<br><span class="hint">在地圖上點一個<b>福建</b>的港口。從「${from}」可以開到哪裡呢？</span></div>`;
+    const nodes=hot([from,...Object.keys(FJP)],(n,nd)=>{
+      if(n===from)return;
+      if(FERRY[from]===n){nd.classList.add('ok');nodes[from].classList.add('ok');showL(['route_'+from]);fb.className='fb ok';fb.innerHTML='✔ 官兵檢查通過！航線開通：'+from+' ↔ '+n;setTimeout(D,900)}
+      else{flash(nd);fb.className='fb no';fb.innerHTML='🚨 官兵攔下你的船：「清廷規定 <b>'+from+'</b> 只能和 <b>'+FERRY[from]+'</b> 對渡！不准開往 '+n+'！」'}
+    });
+    nodes[from].classList.add('sel');
+  }
+  function D(){
+    st.innerHTML='<div class="q">🛒 步驟4／4：在對岸市場採買<br><span class="hint">米和糖賣掉了，賺了錢 💰！要買哪些東西帶回臺灣？選好按「回航」。</span></div>';
+    const G=[['🧵','紡織品',1],['🌿','藥材',1],['🌾','稻米',0,'臺灣的米多到吃不完，買回去要賣給誰？'],['🍬','糖',0,'臺灣南部就產很多糖了！']];
+    const w=mk('<div class="goods"></div>');st.append(w);
+    const items=G.map(g=>{const d=mk(`<div class="good-item"><div style="font-size:1.8rem">${g[0]}</div>${g[1]}</div>`);
+      d.onclick=()=>{if(!g[2]){d.classList.add('no');bad(d);fb.className='fb no';fb.textContent='✘ '+g[3];return}d.classList.toggle('sel');fb.textContent=''};w.append(d);return d});
+    const go=mk('<button class="btn main">⛵ 回航！</button>');st.append(go);
+    go.onclick=()=>{if(items.filter(d=>d.classList.contains('sel')).length<2){fb.className='fb no';fb.textContent='還記得家裡缺什麼嗎？衣服破了、阿伯生病了……';return}
+      go.disabled=true;fb.className='fb ok';fb.innerHTML='🎉 阿財平安回到臺灣，家人有新衣服、阿伯有藥了！';fin()};
+  }
+  A();
+};
+R.routes=(s,box,fin)=>{
+  box.append(mk('<div class="q">🗺️ 原來清廷規定了<b>三組</b>對渡港口！<br><span class="hint">先點一個臺灣港口，再點對岸的福建港口，把三條航線都連起來。（剛才走過的航線還記得嗎？）</span></div>'));
+  const fb=mk('<div class="fb"></div>');box.append(fb);
+  hideL(Object.keys(FERRY).map(k=>'route_'+k));
+  let from=null;const got=new Set();
+  const nodes=hot(Object.keys(FERRY).concat(Object.keys(FJP)),(n,nd)=>{
+    if(FERRY[n]){if(got.has(n))return;Object.keys(FERRY).forEach(k=>{if(!got.has(k))nodes[k].classList.remove('sel')});nd.classList.add('sel');from=n;fb.className='fb';fb.textContent='已選「'+n+'」，現在點福建的港口';return}
+    if(!from){fb.className='fb no';fb.textContent='先點臺灣的港口喔！';return}
+    if(FERRY[from]===n){showL(['route_'+from]);got.add(from);nodes[from].classList.remove('sel');nodes[from].classList.add('ok');nd.classList.add('ok');fb.className='fb ok';fb.textContent='⛵ '+from+' ↔ '+n+' 航線開通！（'+got.size+'/3）';from=null;if(got.size===3)fin()}
+    else{flash(nd);fb.className='fb no';fb.textContent=from+' 不是跟 '+n+' 對渡喔！提示：大約是隔著海峽「面對面」。'}
+  });
+};
+R.sort=(s,box,fin)=>{
+  box.append(mk(`<div class="q">${s.q}</div>`));
+  const IB=mk('<div></div>'),BB=mk('<div class="bins"></div>'),fb=mk('<div class="fb"></div>');box.append(IB,BB,fb);
+  let sel=null,n=0;
+  s.bins.forEach((b,bi)=>{const d=mk(`<div class="bin"><h4>${b}</h4></div>`);
+    d.onclick=()=>{if(!sel){fb.className='fb no';fb.textContent='先點上面的項目，再點箱子！';return}
+      const it=s.items[+sel.dataset.i];
+      if(it[1]===bi){sel.classList.remove('sel');sel.classList.add('placed');d.append(sel);sel=null;n++;fb.className='fb ok';fb.textContent='✔ '+it[2];if(n===s.items.length)fin()}
+      else{bad(d);fb.className='fb no';fb.textContent='✘ 不對喔！「'+it[0]+'」的名字是從哪裡來的？'}};BB.append(d)});
+  shuffle(s.items.map((_,i)=>i)).forEach(i=>{const c=mk(`<span class="chip" data-i="${i}">${s.items[i][0]}</span>`);
+    c.onclick=e=>{e.stopPropagation();if(c.classList.contains('placed'))return;IB.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c};IB.append(c)});
+};
+R.order=(s,box,fin)=>{
+  box.append(mk(`<div class="q">${s.q}</div>`));
+  const w=mk('<div></div>'),out=mk('<div class="chain"></div>'),fb=mk('<div class="fb"></div>');box.append(w,out,fb);let k=0;
+  shuffle(s.steps.map((_,i)=>i)).forEach(i=>{const b=mk(`<button class="btn opt">${s.steps[i]}</button>`);
+    b.onclick=()=>{if(i===k){b.remove();if(k)out.append(mk('<span>➜</span>'));out.append(mk(`<span class="st">${s.steps[i]}</span>`));k++;fb.className='fb ok';fb.textContent='✔';if(k===s.steps.length){fb.textContent='🎉 完美的因果鏈！';fin()}}
+      else{bad(b);fb.className='fb no';fb.textContent='想想看：要先發生什麼，才會造成這件事？'}};w.append(b)});
+};
+R.cloze=(s,box,fin)=>{
+  box.append(mk(`<div class="q">${s.q}</div>`));
+  const ans=[];const html=s.text.replace(/\{(.+?)\}/g,(m,a)=>{ans.push(a);return `<span class="blank">${a}</span>`});
+  const p=mk(`<div class="cloze">${html}</div>`),bank=mk('<div style="margin-top:10px"></div>'),fb=mk('<div class="fb"></div>');box.append(p,bank,fb);
+  const bl=[...p.querySelectorAll('.blank')];let k=0;bl[0].classList.add('cur');
+  shuffle(ans.concat(s.extra)).forEach(w=>{const c=mk(`<span class="chip">${w}</span>`);
+    c.onclick=()=>{if(c.classList.contains('placed')||k>=ans.length)return;
+      if(w===ans[k]){bl[k].classList.remove('cur');bl[k].classList.add('fill');c.classList.add('placed');k++;fb.className='fb ok';fb.textContent='✔';
+        if(k<ans.length)bl[k].classList.add('cur');else{fb.textContent='🎉 這一章的重點你全部拼回來了！';fin()}}
+      else{bad(c);fb.className='fb no';fb.textContent='✘ 黃色這格不是「'+w+'」，讀讀看前後文！'}};bank.append(c)});
+};
+R.chart=(s,box,fin)=>{
+  box.append(mk('<div class="q">📈 圖表偵探！下圖是開港後茶、糖、樟腦的出口值變化，但標籤被擦掉了……</div>'));
+  const yrs=[1868,1873,1878,1883,1888,1893],D={甲:[2,7,13,22,27,40],乙:[6,9,11,13,8,10],丙:[1,2,1,1,1,6]},col={甲:'#4f7a3a',乙:'#c0622f',丙:'#3d6f9c'};
+  const X=i=>60+i*76,Y=v=>230-v*4.6;
+  let g='<line x1="50" y1="230" x2="470" y2="230" stroke="#999"/><line x1="50" y1="20" x2="50" y2="230" stroke="#999"/>';
+  [0,10,20,30,40].forEach(v=>g+=`<text x="44" y="${Y(v)+4}" text-anchor="end" style="font-size:11px" fill="#777">${v}</text><line x1="50" x2="470" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/>`);
+  yrs.forEach((y,i)=>g+=`<text x="${X(i)}" y="248" text-anchor="middle" style="font-size:11px" fill="#777">${y}</text>`);
+  g+='<text x="54" y="14" style="font-size:11px" fill="#777">出口值（十萬海關兩）・依課本趨勢繪製的示意圖</text>';
+  for(const k in D){g+=`<polyline fill="none" stroke="${col[k]}" stroke-width="3" points="${D[k].map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;g+=`<text data-k="${k}" x="${X(5)+8}" y="${Y(D[k][5])+5}" style="font-size:15px;font-weight:bold" fill="${col[k]}">${k}</text>`}
+  const svg=mk(`<svg viewBox="0 0 540 260" style="width:100%;background:#fff;border-radius:12px">${g}</svg>`);box.append(svg);
+  const lab=k=>svg.querySelector(`text[data-k="${k}"]`);
+  const st=mk('<div></div>'),fb=mk('<div class="fb"></div>');box.append(st,fb);
+  const Q=[['甲','🤔 茶是開港後「<b>最大宗</b>」的輸出品。哪一條線最可能是<b>茶</b>？','茶','最大宗＝出口最多，看看哪條線最高？'],
+           ['乙','🤔 糖是「<b>歷史最悠久</b>」的外銷品，開港前就在賣了。剩下兩條線，哪一條是<b>糖</b>？','糖','歷史悠久＝一開始（1868年）就已經有一定的出口量。']];
+  let k=0;
+  function ask(){
+    if(k>=Q.length){lab('丙').textContent='丙＝樟腦';st.innerHTML='';fb.className='fb ok';fb.innerHTML='🎉 那剩下的<b>丙</b>就是<b>樟腦</b>了！';fin();return}
+    const q=Q[k];st.innerHTML=`<div class="q" style="margin-top:10px">${q[1]}</div>`;
+    ['甲','乙','丙'].forEach(o=>{const b=mk(`<button class="btn">${o}</button>`);
+      b.onclick=()=>{if(o===q[0]){lab(o).textContent=o+'＝'+q[2];fb.className='fb ok';fb.innerHTML='✔ '+o+' 是'+q[2]+'！';k++;st.querySelectorAll('.btn').forEach(x=>x.disabled=true);setTimeout(ask,800)}
+        else{bad(b);fb.className='fb no';fb.innerHTML='✘ 提示：'+q[3]}};st.append(b)});
+  }
+  ask();
+};
+R.surplus=(s,box,fin)=>{
+  const Y=[1868,1873,1878,1883,1888,1893],EX=[90,150,270,330,400,450],IM=[120,180,255,280,320,350];
+  box.append(mk('<div class="q">⚖️ 貿易天平：拖動滑桿，觀察臺灣每年的出口和進口。<br>找出「<b>出口第一次超過進口</b>」的年份，按下「就是這一年！」</div>'));
+  const w=mk(`<div class="scaleWrap"><div class="yr" data-r="yr"></div>
+   <svg viewBox="0 0 320 170" style="width:100%;max-width:380px">
+    <polygon points="160,150 145,170 175,170" fill="#8a5a2b"/><rect x="157" y="60" width="6" height="92" fill="#8a5a2b"/>
+    <g data-r="beam" style="transition:transform .5s;transform-origin:160px 60px">
+     <rect x="40" y="56" width="240" height="8" rx="4" fill="#6b4320"/>
+     <line x1="60" y1="60" x2="60" y2="100" stroke="#999"/><line x1="260" y1="60" x2="260" y2="100" stroke="#999"/>
+     <path d="M25,100 h70 l-12,20 h-46z" fill="#c0622f"/><path d="M225,100 h70 l-12,20 h-46z" fill="#3d6f9c"/>
+     <text x="60" y="140" text-anchor="middle" style="font-size:13px;font-weight:bold" fill="#c0622f" data-r="ext">出口</text>
+     <text x="260" y="140" text-anchor="middle" style="font-size:13px;font-weight:bold" fill="#3d6f9c" data-r="imt">進口</text>
+    </g></svg>
+   <input type="range" min="0" max="5" value="0" step="1" data-r="sr"><div class="hint">◀ 1868　　　　　　　1893 ▶　（數值為示意）</div></div>`);
+  box.append(w);
+  const r=n=>w.querySelector(`[data-r="${n}"]`);
+  const go=mk('<button class="btn main">🎯 就是這一年！</button>'),fb=mk('<div class="fb"></div>'),q2=mk('<div></div>');box.append(go,fb,q2);
+  const sr=r('sr');
+  function upd(){const i=+sr.value,d=EX[i]-IM[i];r('yr').textContent=Y[i]+' 年';
+    r('beam').style.transform=`rotate(${Math.max(-14,Math.min(14,-d/6))}deg)`;
+    r('ext').textContent='出口 '+EX[i];r('imt').textContent='進口 '+IM[i]}
+  sr.oninput=upd;upd();
+  go.onclick=()=>{const i=+sr.value;
+    if(i<2){fb.className='fb no';fb.textContent='✘ 這一年出口（'+EX[i]+'）還比進口（'+IM[i]+'）少，天平往進口那邊倒喔！'}
+    else if(i>2){fb.className='fb no';fb.textContent='✘ 這年出口確實比進口多，但更早之前就已經超過了，往前找找！'}
+    else{go.disabled=true;sr.disabled=true;fb.className='fb ok';fb.innerHTML='✔ 正確！<b>1878 年</b>出口值第一次大於進口值！';
+      q2.append(mk('<div class="q" style="margin-top:10px">「出口值大於進口值」這種現象，叫做什麼？</div>'));
+      [['出超',1],['入超',0],['超載',0]].forEach(o=>{const b=mk(`<button class="btn">${o[0]}</button>`);
+        b.onclick=()=>{if(o[1]){b.classList.add('good');q2.querySelectorAll('.btn').forEach(x=>x.disabled=true);fin()}else{bad(b);b.classList.add('wrong')}};q2.append(b)})}
+  };
+};
+
+/* ================= 章節引擎 ================= */
+let cur={c:0,i:0};
+function applyScene(v,s,done){(s.show||[]).forEach(x=>v.add(x));if(done){(s.reveal||[]).forEach(x=>v.add(x));(s.hide||[]).forEach(x=>v.delete(x))}}
+function replay(){const v=new Set();for(let c=0;c<=cur.c;c++){const sc=CH[c].scenes,end=c<cur.c?sc.length:cur.i;for(let k=0;k<end;k++)applyScene(v,sc[k],true)}applyScene(v,CH[cur.c].scenes[cur.i],false);MAP.vis=v;refreshMap()}
+function openCh(c,i){cur={c,i:i||0};renderCh()}
+function renderCh(){
+  const ch=CH[cur.c],s=ch.scenes[cur.i],key=cur.c+'-'+cur.i;
+  app.innerHTML=`<div class="chhead"><button class="btn" id="bh">🏠</button><div><b>${ch.e} ${ch.t}</b><div class="sub">${ch.s}｜${ch.who}｜第 ${cur.i+1} / ${ch.scenes.length} 關</div></div></div>
+   <div class="dots">${ch.scenes.map((x,k)=>`<i class="${prog.sc[cur.c+'-'+k]?'d':''} ${k===cur.i?'c':''}"></i>`).join('')}</div>
+   <div class="play"><div class="scene" id="scene"></div><div class="mapcol" id="mapcol"></div></div>
+   <div class="navrow"><button class="btn" id="prev">⬅ 上一關</button><button class="btn main" id="next" ${prog.sc[key]?'':'disabled'}>下一關 ➜</button></div>`;
+  $('mapcol').append(MAP.svg);hotClear();replay();
+  $('bh').onclick=home;
+  $('prev').onclick=()=>{if(cur.i>0){cur.i--;renderCh()}else if(cur.c>0){openCh(cur.c-1,CH[cur.c-1].scenes.length-1)}else home()};
+  $('next').onclick=()=>{if(cur.i<ch.scenes.length-1){cur.i++;renderCh()}else chDone(cur.c)};
+  const box=$('scene');let finished=false;
+  R[s.type](s,box,()=>{if(finished)return;finished=true;
+    if(s.concept)box.append(mk(`<div class="concept"><b>📌 課本重點</b><br>${s.concept}</div>`));
+    if(s.trap)box.append(mk(`<div class="trap">${s.trap}</div>`));
+    (s.reveal||[]).forEach(x=>MAP.vis.add(x));(s.hide||[]).forEach(x=>MAP.vis.delete(x));refreshMap();
+    [].concat(s.card||[],s.cards||[]).forEach(unlock);
+    prog.sc[key]=1;save();
+    const nx=$('next');nx.disabled=false;nx.classList.add('glow');
+    const dots=app.querySelectorAll('.dots i');if(dots[cur.i])dots[cur.i].classList.add('d');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chDone(c){
+  const ids=[...new Set(CH[c].scenes.flatMap(s=>[].concat(s.card||[],s.cards||[])))];
+  app.innerHTML=`<div class="hero"><div style="font-size:3rem">🎉</div><h2>${CH[c].t}　完成！</h2>
+   <p>這一章收集到的知識卡（點卡片翻面複習）：</p><div class="cardgrid">${ids.map(id=>cardHTML(id,!prog.cards[id])).join('')}</div><br>
+   ${c<CH.length-1?`<button class="btn main" id="nx">繼續：${CH[c+1].t} ➜</button>`:'<button class="btn main" id="nx">前往複習區：時光機地圖 ➜</button>'}
+   <button class="btn" id="bh">🏠 回首頁</button></div>`;
+  $('nx').onclick=()=>c<CH.length-1?openCh(c+1,0):timeMachine();$('bh').onclick=home;window.scrollTo({top:0});
+}
+
+/* ================= 首頁 ================= */
+function home(){
+  const tiles=CH.map((c,i)=>{const d=c.scenes.filter((_,k)=>prog.sc[i+'-'+k]).length;
+    return `<div class="tile" data-c="${i}"><div class="em">${c.e}</div><b>${c.t}</b><div class="sub">${c.s}｜${c.who}</div><div class="bar"><i style="width:${d/c.scenes.length*100}%"></i></div><small>${d===c.scenes.length?'✅ 已完成':d+' / '+c.scenes.length+' 關'}</small></div>`}).join('');
+  app.innerHTML=`<div class="hero"><h2>🏮 阿福家族物語：清帝國時期的農商發展</h2>
+   這一課只要記住一句話：
+   <div class="big">臺灣從「種米、做糖，賣到<b>中國大陸</b>」<br>⬇️<br>變成「種茶、做糖、煉樟腦，賣到<b>全世界</b>」</div>
+   轉變的關鍵是 <b>1860 年代的開港通商</b>。<br>
+   <span class="hint">你將扮演福建移民林阿福一家三代，在臺灣做決定、跑船、做生意。每過一關，地圖會長大，你也會收集到「知識卡」！</span></div>
+   <h3>📖 故事模式（建議照順序玩，每章約 10 分鐘）</h3><div class="tiles">${tiles}</div>
+   <h3>🧠 複習區（玩完故事再來）</h3>
+   <div class="tiles">
+    <div class="tile" id="t1"><div class="em">⏳</div><b>時光機地圖</b><div class="sub">拖動年份，看 1683～1895 年臺灣怎麼變</div></div>
+    <div class="tile" id="t2"><div class="em">🃏</div><b>知識卡複習</b><div class="sub">已收集 ${Object.keys(prog.cards).length} / ${CIDS.length} 張・翻卡記憶練習</div></div>
+    <div class="tile" id="t3"><div class="em">📋</div><b>開港前 vs 開港後</b><div class="sub">整課最重要的比較表＋十大陷阱</div></div>
+    <div class="tile" id="t4"><div class="em">🏆</div><b>會考挑戰 20 題</b><div class="sub">${prog.quiz?'最佳成績 '+prog.quiz+' 分':'仿段考・會考題型'}</div></div>
+   </div>
+   <p style="text-align:right"><a href="#" id="reset" style="color:#a99;font-size:.85rem">重設學習進度</a></p>`;
+  app.querySelectorAll('.tile[data-c]').forEach(t=>t.onclick=()=>{const c=+t.dataset.c,sc=CH[c].scenes;let i=sc.findIndex((_,k)=>!prog.sc[c+'-'+k]);openCh(c,i<0?0:i)});
+  $('t1').onclick=timeMachine;$('t2').onclick=cardsView;$('t3').onclick=tableView;$('t4').onclick=quizView;
+  $('reset').onclick=e=>{e.preventDefault();if(confirm('確定要清除所有進度和知識卡嗎？')){prog={sc:{},cards:{},quiz:0};save();updHead();home()}};
+  window.scrollTo({top:0});
+}
+function topbar(t){return `<div class="chhead"><button class="btn" id="bh">🏠</button><h2 style="margin:0">${t}</h2></div>`}
+
+/* ================= 時光機 ================= */
+const LY={reg0:1683,reg1:1683,reg2:1700,reg3:1723,reg4:1740,reg5:1796,canal_八堡:1719,canal_猫霧捒:1733,canal_瑠公:1760,canal_曹公:1838,
+ route_鹿耳門:[1684,1823],route_鹿港:1784,route_八里坌:1788,city1:1800,city2:1800,city3:1800,port_淡水:1860,port_雞籠:1860,port_安平:1860,port_打狗:1860,
+ prod_sugar:1683,prod_tea:1865,prod_camphor:1865,towns:1870,center_s:[1683,1880],center_n:1880};
+const TLE=[[1683,'清帝國統治臺灣（康熙）'],[1684,'鹿耳門 ↔ 廈門 對渡'],[1719,'八堡圳完工（康熙）'],[1733,'猫霧捒圳（雍正年間）'],[1760,'瑠公圳完工（乾隆）'],
+ [1784,'開放鹿港 ↔ 蚶江'],[1788,'開放八里坌 ↔ 五虎門'],[1800,'一府二鹿三艋舺'],[1823,'曾文溪改道，鹿耳門淤塞'],[1838,'曹公圳完工（道光）'],
+ [1860,'開港通商：淡水、雞籠、安平、打狗'],[1865,'茶、樟腦大量外銷，洋行主導貿易'],[1870,'近山城鎮、大稻埕興起'],[1878,'出口值＞進口值：出超'],[1880,'經濟重心移到北部'],[1895,'清帝國時期結束']];
+function emp(y){return y<=1722?'康熙':y<=1735?'雍正':y<=1795?'乾隆':y<=1820?'嘉慶':y<=1850?'道光':y<=1861?'咸豐':y<=1874?'同治':'光緒'}
+function timeMachine(){
+  let tm=null;
+  app.innerHTML=topbar('⏳ 時光機地圖')+`<p>拖動滑桿從 1683 年走到 1895 年，或按「自動播放」。也可以點事件直接跳過去。</p>
+   <div class="play"><div class="scene"><div class="yr" id="yr"></div><input type="range" min="1683" max="1895" value="1683" id="sl">
+   <button class="btn main" id="play">▶ 自動播放</button><div id="evs" style="margin-top:8px"></div></div><div class="mapcol" id="mapcol"></div></div>`;
+  $('mapcol').append(MAP.svg);hotClear();$('bh').onclick=()=>{clearInterval(tm);home()};
+  const sl=$('sl');
+  function upd(){const y=+sl.value;$('yr').textContent=y+' 年（'+emp(y)+'）';
+    const v=new Set();for(const k in LY){const a=LY[k];if(Array.isArray(a)?(y>=a[0]&&y<a[1]):y>=a)v.add(k)}MAP.vis=v;refreshMap();
+    let last=-1;TLE.forEach((e,i)=>{if(e[0]<=y)last=i});
+    $('evs').innerHTML=TLE.map((e,i)=>`<div class="ev ${e[0]<=y?'on':''} ${i===last?'now':''}" data-y="${e[0]}">${e[0]}｜${e[1]}</div>`).join('');
+    $('evs').querySelectorAll('.ev').forEach(d=>d.onclick=()=>{sl.value=d.dataset.y;upd()})}
+  sl.oninput=upd;upd();
+  $('play').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('play').textContent='▶ 自動播放';return}if(+sl.value>=1895)sl.value=1683;$('play').textContent='⏸ 暫停';
+    tm=setInterval(()=>{if(!$('sl')){clearInterval(tm);return}sl.value=Math.min(1895,+sl.value+3);upd();if(+sl.value>=1895){clearInterval(tm);tm=null;$('play').textContent='▶ 自動播放'}},90)};
+}
+
+/* ================= 知識卡 ================= */
+function cardsView(){
+  const n=Object.keys(prog.cards).length;
+  app.innerHTML=topbar('🃏 知識卡收藏冊')+`<p>已收集 <b>${n} / ${CIDS.length}</b> 張。點卡片翻面。${n<CIDS.length?'還沒解鎖的卡，去故事模式過關就能拿到！':'🎉 全部收集完成！'}</p>
+   <button class="btn main" id="fl" ${n?'':'disabled'}>🧠 開始翻卡記憶練習（${n} 張）</button><br><br>
+   <div class="cardgrid">${CIDS.map(id=>cardHTML(id,!prog.cards[id])).join('')}</div>`;
+  $('bh').onclick=home;$('fl').onclick=flashDeck;window.scrollTo({top:0});
+}
+function flashDeck(){
+  let q=shuffle(Object.keys(prog.cards)),total=q.length,round=0;
+  function show(){
+    if(!q.length){app.innerHTML=topbar('🧠 翻卡練習')+`<div class="hero"><div style="font-size:3rem">🏅</div><h2>全部記住了！</h2><p>共 ${total} 張卡，翻了 ${round} 次。</p><button class="btn main" id="again">再練一次</button><button class="btn" id="bk">回收藏冊</button></div>`;$('bh').onclick=home;$('again').onclick=flashDeck;$('bk').onclick=cardsView;return}
+    const id=q[0];round++;
+    app.innerHTML=topbar('🧠 翻卡練習')+`<p style="text-align:center">剩下 <b>${q.length}</b> 張｜看到標題，先在心裡說出內容，再點卡片翻面檢查！</p>
+     <div class="flash">${cardHTML(id,false)}<div style="text-align:center;margin-top:12px"><button class="btn" id="no" style="border-color:#c23b3b">🤔 還不熟（等等再考我）</button><button class="btn main" id="yes">😀 記得了！</button></div></div>`;
+    $('bh').onclick=home;
+    $('yes').onclick=()=>{q.shift();show()};
+    $('no').onclick=()=>{q.push(q.shift());show()};
+  }
+  show();
+}
+
+/* ================= 比較表 ================= */
+function tableView(){
+  const rows=[['貿易對象','中國大陸','世界各地（日本、東南亞、歐美）'],['主要港口','對渡港口：鹿耳門、鹿港、八里坌','通商口岸：淡水、雞籠、安平、打狗'],
+   ['主要出口','米、糖','茶、糖、樟腦（茶最大宗）'],['主要進口','紡織品、藥材等日用品','鴉片、紡織品'],['主導的商人','臺灣商人組成的「行郊」','外國商人設立的「洋行」'],
+   ['城市發展','一府二鹿三艋舺（由南向北開拓）','近山城鎮、大稻埕興起；經濟重心南→北']];
+  app.innerHTML=topbar('📋 開港前 vs 開港後')+`<p>這張表是整課精華，段考、會考最常考。<b>先在心裡說出答案，再點格子翻開！</b></p>
+   <div style="overflow-x:auto"><table class="cmp"><tr><th>比較項目</th><th>⛵ 開港前（第二章・阿財）</th><th>🚢 開港後（第三章・阿旺）</th></tr>
+   ${rows.map(r=>`<tr><td class="h">${r[0]}</td><td class="hide">${r[1]}</td><td class="hide">${r[2]}</td></tr>`).join('')}</table></div>
+   <button class="btn" id="cv">全部蓋起來重來</button>
+   <h3>⚠️ 考前必看：十大易錯陷阱</h3><div class="card"><ol>
+   <li>來臺原因：<b>中國人口增加、糧食短缺</b>（不是清廷鼓勵）。</li><li>開墾多<b>合資</b>，因為需要<b>龐大資金</b>。</li>
+   <li>拓墾順序：<b>由南往北、由西向東</b>。</li><li>原漢合作：<b>猫霧捒圳</b>；官方主導：<b>曹公圳</b>；灌溉最大：<b>八堡圳</b>。</li>
+   <li><b>行郊</b>＝臺灣商人（開港前）；<b>洋行</b>＝外國商行（開港後）。</li><li>最早的對渡：<b>鹿耳門 ↔ 廈門</b>。</li>
+   <li>一府二鹿三艋舺 → <b>由南向北的開拓</b>（不是經濟重心北移）。</li><li>開港四港：<b>淡水、雞籠、安平、打狗</b>（鹿港、鹿耳門、八里坌不是！）。</li>
+   <li>開港後進口<b>鴉片、紡織品</b>；出口茶、糖、樟腦；<b>茶最大宗、糖最悠久</b>。</li><li>北部崛起因<b>茶、樟腦</b>；<b>1878 年</b>起<b>出超</b>。</li></ol></div>`;
+  $('bh').onclick=home;
+  app.querySelectorAll('td.hide').forEach(td=>td.onclick=()=>td.classList.remove('hide'));
+  $('cv').onclick=tableView;window.scrollTo({top:0});
+}
+
+/* ================= 會考挑戰 ================= */
+const QZ=[
+ ['十八世紀以後，大量福建、廣東居民渡海來臺，最主要的原因是什麼？',['清廷大力鼓勵人民移民臺灣','中國大陸人口增加，導致糧食短缺','臺灣開港通商，工作機會增加','為了躲避荷蘭人的統治'],1,'中國大陸人口增加、糧食短缺，閩粵居民為謀生來臺。開港通商是十九世紀中期的事。'],
+ ['清代臺灣的土地開墾大多採取「合資」方式，主要原因是？',['政府規定必須合資','開墾土地需要龐大資金','原住民只願意租給團體','合資可以免繳稅'],1,'開墾土地需要龐大資金，所以多採合資共同拓墾。'],
+ ['小明整理清代漢人移墾擴散圖，發現漢人在臺灣的拓墾順序是？',['由北往南，再由東至西','由南往北，再由西至東','由東往西，再由北至南','由中部向南北兩端'],1,'荷治、鄭氏在臺南 → 康熙西南部 → 雍正中部 → 乾隆北部 → 嘉慶宜蘭。'],
+ ['某水圳的介紹寫著：「漢人與原住民合力開鑿，並共享水源。」這是哪一條水圳？',['八堡圳','瑠公圳','猫霧捒圳','曹公圳'],2,'猫霧捒圳由張達京與原住民合作開鑿，灌溉臺中盆地。'],
+ ['下列哪一條水圳是由「官方主導」興建？',['八堡圳','瑠公圳','猫霧捒圳','曹公圳'],3,'曹公圳由鳳山知縣曹謹主導興建，其他多為民間開鑿。'],
+ ['清代水圳的興築，對臺灣帶來什麼影響？',['使臺灣成為工業重鎮','擴大拓墾範圍，提高米、糖產量','使茶葉成為最大宗出口品','促成臺灣開港通商'],1,'水圳讓更多土地能耕種，並提高米、糖等作物產量。'],
+ ['開港前，臺灣與中國大陸的貿易型態，下列何者正確？',['臺灣出口紡織品，進口米、糖','臺灣出口茶葉，進口鴉片','臺灣出口米、糖，進口紡織品、藥材','臺灣出口樟腦，進口稻米'],2,'臺灣米糖豐收但缺乏手工業，以米、糖換大陸的紡織品、藥材等日用品。'],
+ ['清代臺灣商人組成「行郊」的主要目的是？',['推翻清廷的統治','維護利益，避免惡性競爭','協助外國人經營洋行','向原住民承租土地'],1,'商人為維護利益、避免惡性競爭而成立行郊。'],
+ ['阿財是專門和泉州做生意的商人，他最可能加入下列哪一個組織？',['泉郊','糖郊','布郊','德記洋行'],0,'早期行郊以貿易地命名，和泉州做生意的組成「泉郊」。'],
+ ['「糖郊」、「布郊」這類名稱，是依據什麼命名的？',['商人的家鄉','貿易的地點','經營的商品','成立的年代'],2,'經營同類商品的商人組成糖郊、布郊等。'],
+ ['清廷最初只開放臺灣哪一個港口與廈門對渡？',['鹿港','八里坌','鹿耳門','淡水'],2,'最初只開放鹿耳門與廈門對渡；鹿港、八里坌是後來陸續開放。'],
+ ['清代諺語「一府二鹿三艋舺」，最能反映下列哪一項歷史現象？',['臺灣開港後經濟重心北移','臺灣由南向北的開拓歷程','臺灣茶葉出口的興盛','臺灣水圳的分布'],1,'府城（南）→鹿港（中）→艋舺（北），反映由南向北的開拓歷程。這是開港「前」的現象！'],
+ ['十九世紀中期，臺灣被迫開放的四個通商口岸是？',['鹿耳門、鹿港、八里坌、艋舺','淡水、雞籠、安平、打狗','淡水、鹿港、安平、府城','雞籠、艋舺、鹿港、打狗'],1,'開港四港：北部淡水、雞籠；南部安平、打狗。'],
+ ['臺灣開放通商口岸的原因是？',['清帝國主動推動現代化','清帝國在英法聯軍戰敗後被迫簽約','臺灣商人向朝廷請願','鄭成功打敗荷蘭人'],1,'清帝國敗於英法聯軍後被迫簽訂條約，開放臺灣港口通商。'],
+ ['開港通商後，臺灣主要的「進口」商品是？',['茶、糖、樟腦','米、糖','鴉片、紡織品','藥材、樟腦'],2,'開港後主要進口鴉片、紡織品；出口茶、糖、樟腦。'],
+ ['某商品「產地在臺灣北部，由淡水出口，是開港後最大宗的輸出品」，這是？',['茶','糖','樟腦','米'],0,'茶產於北部、淡水出口，為當時最大宗輸出品。'],
+ ['某商品「需在山區腦寮中提煉，產量曾居世界第一」，這是？',['茶','糖','樟腦','鴉片'],2,'樟腦在腦寮中刨削樟木、加熱結晶取得，產量曾居世界第一。'],
+ ['關於開港後「糖」的敘述，下列何者正確？',['主要產於北部，由淡水出口','是歷史悠久的外銷商品，主要由安平、打狗出口','開港後才開始出口','只銷往中國大陸'],1,'糖產於南部，主要由安平、打狗出口，歷史悠久，開港後擴及國際市場。'],
+ ['開港後，大溪、集集等中北部近山城鎮興起，主要原因是？',['鄰近米、糖產區','靠近對渡港口','鄰近茶與樟腦產區','清廷在此設立官署'],2,'近山城鎮鄰近茶與樟腦產區而興起，經濟重心也由南移北。'],
+ ['一位商人的日記寫著：「今日與英商簽約，把山上採收的茶葉運到大稻埕加工，再從淡水運往紐約。」這段日記最可能出現在什麼時候？',['十七世紀荷蘭統治時期','十八世紀初康熙年間','十九世紀後期開港通商後','鄭氏統治時期'],2,'英商、茶葉、大稻埕、淡水、外銷美國——都是開港通商後的特徵。']
+];
+function quizView(){
+  let order=shuffle(QZ.map((_,i)=>i)),qi=0,score=0,wrong=[];
+  app.innerHTML=topbar('🏆 會考挑戰 20 題')+'<p>答對 16 題以上（80 分）就是「洋行買辦」等級！</p><div class="scene" id="quiz"></div>';
+  $('bh').onclick=home;window.scrollTo({top:0});
+  function show(){
+    const box=$('quiz');
+    if(qi>=order.length)return end();
+    const q=QZ[order[qi]];
+    box.innerHTML=`<div class="qmeta"><span>第 ${qi+1} / ${order.length} 題</span><span>答對 ${score} 題</span></div><div class="bar"><i style="width:${qi/order.length*100}%"></i></div>
+     <div class="q">${q[0]}</div>${q[1].map((o,i)=>`<button class="btn opt" data-i="${i}">(${'ABCD'[i]}) ${o}</button>`).join('')}<div id="qx"></div>`;
+    let done=false;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const i=+b.dataset.i;
+      box.querySelectorAll('.opt')[q[2]].classList.add('good');
+      if(i===q[2])score++;else{b.classList.add('wrong');wrong.push(order[qi])}
+      $('qx').innerHTML=`<div class="exp">${i===q[2]?'✅ <b>答對了！</b>':'❌ <b>正確答案是 ('+'ABCD'[q[2]]+')</b>'} ${q[3]}</div><div style="text-align:right"><button class="btn main" id="qn">下一題 ➜</button></div>`;
+      $('qn').onclick=()=>{qi++;show()}});
+  }
+  function end(){
+    const p=Math.round(score/order.length*100);if(p>(prog.quiz||0)){prog.quiz=p;save()}
+    const title=p===100?'🏆 茶葉大亨（滿分！）':p>=80?'🎩 洋行買辦':p>=60?'⛵ 郊商':'🌱 拓墾新手';
+    $('quiz').innerHTML=`<div style="text-align:center"><div style="font-size:3rem">${p>=80?'🎉':'💪'}</div><h3 style="margin:0">成績：${score} / ${order.length}（${p} 分）</h3><p style="font-size:1.2rem">稱號：<b>${title}</b></p>
+     ${p>=80?'<p>太厲害了！你已經準備好上歷史課了！</p>':'<p>建議回故事模式複習，或用知識卡練習後再挑戰！</p>'}</div>
+     ${wrong.length?'<h3>📌 錯題複習</h3>'+wrong.map(i=>`<div class="card"><b>${QZ[i][0]}</b><br>✅ ${QZ[i][1][QZ[i][2]]}<br><small>${QZ[i][3]}</small></div>`).join(''):''}
+     <div style="text-align:center"><button class="btn main" id="ag">🔄 再挑戰一次</button><button class="btn" id="hm">🏠 回首頁</button></div>`;
+    $('ag').onclick=quizView;$('hm').onclick=home;
+  }
+  show();
+}
+
+$('goHome').onclick=home;$('cardBtn').onclick=cardsView;
+updHead();home();
+</script>
+</body>
+</html>
