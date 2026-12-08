@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思考鍛鍊－數學競賽｜民生國中數學領域</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .head { display: flex; align-items: flex-end; gap: 36px; }
+  .panel { background: var(--card); border-radius: 0 20px 20px 20px; height: 690px; padding: 24px 28px; box-shadow: 0 8px 0 rgba(74,88,166,.2); display: none; }
+  .panel.on { display: grid; grid-template-rows: minmax(0, 1fr); }
+  .panel > * { min-height: 0; }
+  .ph { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; cursor: zoom-in; display: block; }
+  h3 { margin: 0 0 10px; font-size: 24px; color: var(--blue); display: flex; align-items: center; gap: 10px; }
+  h3::before { content: ""; width: 8px; height: 26px; background: var(--teal); border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .chip { background: #fff; border: 2px solid rgba(74,88,166,.25); border-radius: 999px; padding: 2px 12px; font-size: 17px; font-weight: 600; }
+
+  /* TRML */
+  #p-trml { grid-template-columns: 470px 1fr; gap: 28px; }
+  .left { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+  .left .ph { flex: 1; min-height: 0; }
+  .quote { background: rgba(108,200,160,.18); border-left: 6px solid var(--teal); border-radius: 10px; padding: 14px 18px; font-size: 18px; line-height: 1.7; }
+  .quote b { color: var(--blue); font-size: 20px; }
+  .national { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .nat { background: linear-gradient(135deg, #fff4d6, #f3d48a); border: 3px solid var(--gold); border-radius: 16px; padding: 12px 18px; display: flex; align-items: center; gap: 14px; }
+  .nat .medal { flex-shrink: 0; }
+  .nat .aw { font-size: 21px; font-weight: 900; color: #8a5a00; }
+  .nat .nm { font-size: 23px; font-weight: 900; letter-spacing: .06em; white-space: nowrap; margin-top: 2px; line-height: 1.45; }
+  .region { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .row { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: start; margin-bottom: 10px; }
+  .lv { background: var(--blue); color: #fff; font-weight: 700; font-size: 16px; text-align: center; border-radius: 10px; padding: 4px 0; margin-top: 2px; }
+  .lv.l1 { background: #c8941a; } .lv.l2 { background: #8a95a8; } .lv.l3 { background: #b06b3a; } .lv.l4 { background: var(--teal-dark); }
+  .region .chip { font-size: 18px; padding: 2px 11px; }
+  .row { margin-bottom: 14px; }
+
+  /* 袋鼠盃 */
+  #p-kangaroo { grid-template-columns: 600px 1fr; gap: 30px; }
+  .photos2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr); gap: 12px; min-height: 0; flex: 1; }
+  .big-stat { display: flex; align-items: center; gap: 18px; background: rgba(108,200,160,.18); border-radius: 14px; padding: 12px 18px; }
+  .years { display: flex; gap: 8px; }
+  .yr { background: var(--blue); color: #fff; font-weight: 900; font-size: 22px; border-radius: 10px; padding: 6px 12px; }
+  .big-stat p { margin: 0; font-size: 19px; line-height: 1.5; }
+  .big-stat b { color: var(--red); font-size: 30px; }
+  .medal-row { display: grid; grid-template-columns: 130px 1fr; gap: 18px; align-items: center; background: #fff; border-radius: 18px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 4px 0 rgba(0,0,0,.06); }
+  .medal-row .chips .chip { font-size: 19px; padding: 3px 14px; }
+  .medal-row.gold { border: 3px solid #e0b02a; } .medal-row.silver { border: 3px solid #a9b2c2; } .medal-row.bronze { border: 3px solid #c98a55; }
+  .medal-row .mname { text-align: center; font-weight: 900; font-size: 20px; margin-top: 4px; }
+  .thanks { text-align: center; font-size: 19px; font-weight: 700; color: var(--blue); margin-top: 6px; }
+
+  /* 張進通許世賢 */
+  #p-zhang { grid-template-columns: 560px 1fr; gap: 30px; }
+  .story { font-size: 21px; line-height: 1.85; }
+  .story p { margin: 0 0 16px; }
+  .goal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+  .goal div { background: #fff; border-radius: 14px; padding: 14px 8px; text-align: center; font-weight: 700; font-size: 19px; box-shadow: 0 4px 0 rgba(0,0,0,.06); }
+  .goal span { display: block; font-size: 34px; font-family: "Times New Roman", serif; color: var(--blue); font-style: italic; }
+  .photos3 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0,1.3fr) minmax(0,1fr); gap: 12px; min-height: 0; height: 100%; }
+  .photos3 .ph:first-child { grid-column: 1 / 3; }
+</style>
+</head>
+<body data-home="index.html">
+<header class="topbar">
+  <a class="home" href="index.html">⌂ 首頁</a>
+  <a href="soma/index.html">課程設計－索馬立方</a>
+  <a href="stats.html">領域活動－統計圖表</a>
+  <a class="active" href="contest.html">思考鍛鍊－數學競賽</a>
+  <span class="school">嘉義市立民生國民中學 數學領域</span>
+</header>
+
+<div id="viewport">
+<div id="stage">
+  <section class="page paper" id="page">
+    <div class="head">
+      <div class="label">思考鍛鍊－數學競賽<small>勇於挑戰・展現實力</small></div>
+      <div class="tabs">
+        <button class="tab active" data-p="trml">TRML 國中數學競賽</button>
+        <button class="tab" data-p="kangaroo">袋鼠盃數學競賽</button>
+        <button class="tab" data-p="zhang">張進通許世賢數學競賽</button>
+      </div>
+    </div>
+
+    <!-- TRML -->
+    <div class="panel on" id="p-trml">
+      <div class="left">
+        <img class="ph" data-g="trml" src="assets/contest/c01.jpg" alt="TRML 朝會頒獎">
+        <div class="quote"><b>「走過必留下痕跡，努力必迎來進化。」</b><br>第 23 屆 TRML 國中數學競賽朝會頒獎，每一次專注解題、每一次突破瓶頸，都疊成今日耀眼的成果！</div>
+      </div>
+      <div>
+        <h3>第 23 屆 TRML 國中數學競賽 榮譽榜</h3>
+        <div class="national" id="trmlNat"></div>
+        <div class="region">
+          <div><h3>地區團體獎項</h3><div id="trmlTeam"></div></div>
+          <div><h3>地區個人獎項</h3><div id="trmlPer"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 袋鼠盃 -->
+    <div class="panel" id="p-kangaroo">
+      <div class="left">
+        <div class="big-stat">
+          <div class="years"><span class="yr">2022</span><span class="yr">2023</span><span class="yr">2024</span></div>
+          <p>七、八年級學子齊聚一堂<br>連續三年 <b>破百人</b> 參加！</p>
+        </div>
+        <div class="photos2">
+          <img class="ph" data-g="kangaroo" src="assets/contest/c07.jpg" alt="袋鼠盃競賽現場">
+          <img class="ph" data-g="kangaroo" src="assets/contest/c08.jpg" alt="袋鼠盃競賽現場">
+          <img class="ph" data-g="kangaroo" src="assets/contest/c09.jpg" alt="袋鼠盃競賽現場">
+          <img class="ph" data-g="kangaroo" src="assets/contest/c10.jpg" alt="袋鼠盃競賽現場">
+        </div>
+      </div>
+      <div>
+        <h3>袋鼠盃數學競賽 本校同學表現優異</h3>
+        <div id="kgList"></div>
+        <div class="thanks">數學新世代・來讀民生好未來</div>
+      </div>
+    </div>
+
+    <!-- 張進通許世賢 -->
+    <div class="panel" id="p-zhang">
+      <div class="story">
+        <h3>張進通許世賢數學競賽 校內初選</h3>
+        <p>為培養學生數學思考、邏輯推理及問題解決能力，本校辦理「張進通許世賢數學競賽」校內初選，選拔具有數學潛能的學生，鼓勵學子勇於挑戰、展現實力。</p>
+        <p>期望透過數學競賽，引導學生在解題過程中培養分析判斷、創意思考及自主學習能力，更培養耐心、毅力與勇於突破的精神。</p>
+        <div class="goal">
+          <div><span>∴</span>邏輯推理</div>
+          <div><span>x = ?</span>問題解決</div>
+          <div><span>∞</span>勇於突破</div>
+        </div>
+      </div>
+      <div class="photos3">
+        <img class="ph" data-g="zhang" src="assets/contest/c03.jpg" alt="校內初選現場">
+        <img class="ph" data-g="zhang" src="assets/contest/c04.jpg" alt="校內初選現場">
+        <img class="ph" data-g="zhang" src="assets/contest/c05.jpg" alt="校內初選現場">
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<script src="common.js"></script>
+<script src="contest-data.js"></script>
+<script>
+  addSymbols(document.getElementById('page'), 12);
+  const chips = ns => `<div class="chips">${ns.map(n => `<span class="chip">${n}</span>`).join('')}</div>`;
+  const medalSvg = (c1, c2, size = 62, txt = '') => `<svg class="medal" width="${size}" height="${size}" viewBox="0 0 64 64">
+      <path d="M20,2 L32,26 L44,2" fill="none" stroke="#c0392b" stroke-width="7"/>
+      <circle cx="32" cy="40" r="21" fill="${c1}" stroke="${c2}" stroke-width="4"/>
+      <circle cx="32" cy="40" r="14" fill="none" stroke="${c2}" stroke-width="2"/>
+      <text x="32" y="47" text-anchor="middle" font-size="18" font-weight="900" fill="${c2}">${txt}</text></svg>`;
+
+  // TRML
+  document.getElementById('trmlNat').innerHTML = CONTEST.trml.national.map(a =>
+    `<div class="nat">${medalSvg('#e2a566', '#8a4b1c', 64, '★')}<div><div class="aw">${a.award}</div><div class="nm">${a.names.join('　')}</div></div></div>`).join('');
+  const rows = list => list.map((a, i) => `<div class="row"><div class="lv l${i + 1}">${a.award}</div>${chips(a.names)}</div>`).join('');
+  document.getElementById('trmlTeam').innerHTML = rows(CONTEST.trml.team);
+  document.getElementById('trmlPer').innerHTML = rows(CONTEST.trml.personal);
+
+  // 袋鼠盃
+  const MC = { gold: ['#f6cf1d', '#9a6b00', '金'], silver: ['#dfe4ec', '#5c6778', '銀'], bronze: ['#e2a566', '#8a4b1c', '銅'] };
+  document.getElementById('kgList').innerHTML = CONTEST.kangaroo.map(a => {
+    const [c1, c2, t] = MC[a.medal];
+    return `<div class="medal-row ${a.medal}"><div style="text-align:center">${medalSvg(c1, c2, 76, t)}<div class="mname">${a.award}</div></div>${chips(a.names)}</div>`;
+  }).join('');
+
+  // 分頁
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p));
+  });
+  // 照片放大
+  document.querySelectorAll('.ph').forEach(img => img.onclick = () => {
+    const g = [...document.querySelectorAll(`.ph[data-g="${img.dataset.g}"]`)];
+    lightbox(g.map(x => ({ src: x.src, cap: x.alt })), g.indexOf(img));
+  });
+</script>
+</body>
+</html>

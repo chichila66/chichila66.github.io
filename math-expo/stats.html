@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>領域活動－統計圖表｜民生國中數學領域</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .head { display: flex; align-items: center; gap: 40px; }
+  .head .lead { margin: 0; flex: 1; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 200px); gap: 16px; margin-top: 18px; }
+  .work { position: relative; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: #fff; box-shadow: 0 6px 0 rgba(74,88,166,.22); transition: transform .15s; border: 0; padding: 0; }
+  .work:hover { transform: translateY(-4px) scale(1.02); }
+  .work img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .work .no { position: absolute; left: 10px; top: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 16px; border-radius: 999px; padding: 3px 12px; }
+  .info { background: var(--card); border-radius: 16px; padding: 12px 18px; box-shadow: 0 6px 0 rgba(74,88,166,.22); }
+  .info h3 { margin: 0 0 6px; font-size: 21px; color: var(--blue); }
+  .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 16px; font-weight: 700; }
+  .types svg { width: 100%; height: 74px; }
+  .types p { margin: 2px 0 0; font-size: 13px; font-weight: 500; line-height: 1.35; opacity: .8; }
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { counter-increment: s; font-size: 16px; line-height: 1.2; padding: 2px 0 3px 34px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 23px; height: 23px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .steps b { color: var(--blue); }
+  .info { cursor: zoom-in; transition: transform .15s; }
+  .info:hover { transform: translateY(-4px) scale(1.02); }
+  .modal .info.big { zoom: 2.6; cursor: default; width: 330px; box-shadow: 0 6px 30px rgba(0,0,0,.35); }
+  .modal .info.big:hover { transform: none; }
+  .hint { text-align: right; font-size: 16px; opacity: .7; margin-top: 14px; }
+</style>
+</head>
+<body data-home="index.html">
+<header class="topbar">
+  <a class="home" href="index.html">⌂ 首頁</a>
+  <a href="soma/index.html">課程設計－索馬立方</a>
+  <a class="active" href="stats.html">領域活動－統計圖表</a>
+  <a href="contest.html">思考鍛鍊－數學競賽</a>
+  <span class="school">嘉義市立民生國民中學 數學領域</span>
+</header>
+
+<div id="viewport">
+<div id="stage">
+  <section class="page paper" id="page">
+    <div class="head">
+      <div class="label">領域活動－統計圖表<small>數學領域週・統計圖創作 得獎作品</small></div>
+      <p class="lead">同學們從生活中找題目、蒐集資料、整理數據，<br>再用 <b class="blue">長條圖、圓形圖、折線圖</b> 把數字變成會說故事的圖畫！</p>
+    </div>
+
+    <div class="grid" id="grid">
+      <div class="info">
+        <h3>📊 認識統計圖</h3>
+        <div class="types">
+          <div>
+            <svg viewBox="0 0 100 80"><line x1="8" y1="72" x2="96" y2="72" stroke="#1d1d1f" stroke-width="3"/><rect x="16" y="40" width="16" height="32" fill="#1f6fe0"/><rect x="40" y="18" width="16" height="54" fill="#e53935"/><rect x="64" y="30" width="16" height="42" fill="#2fb84a"/></svg>
+            長條圖<p>比較多少</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 100 80"><circle cx="50" cy="40" r="34" fill="#f6cf1d" stroke="#1d1d1f" stroke-width="3"/><path d="M50,40 L50,6 A34,34 0 0 1 82,52 Z" fill="#e53935" stroke="#1d1d1f" stroke-width="3"/><path d="M50,40 L82,52 A34,34 0 0 1 30,68 Z" fill="#1f6fe0" stroke="#1d1d1f" stroke-width="3"/></svg>
+            圓形圖<p>看出占比 %</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 100 80"><line x1="8" y1="72" x2="96" y2="72" stroke="#1d1d1f" stroke-width="3"/><polyline points="12,60 34,44 56,52 78,22 94,14" fill="none" stroke="#4a58a6" stroke-width="4" stroke-linejoin="round"/><circle cx="34" cy="44" r="4" fill="#4a58a6"/><circle cx="56" cy="52" r="4" fill="#4a58a6"/><circle cx="78" cy="22" r="4" fill="#4a58a6"/></svg>
+            折線圖<p>觀察變化趨勢</p>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <h3>✏️ 一張統計圖的誕生</h3>
+        <ol class="steps">
+          <li><b>訂主題</b>：想知道什麼</li>
+          <li><b>蒐集</b>：問卷、調查</li>
+          <li><b>整理</b>：分類、算百分比</li>
+          <li><b>畫圖</b>：選圖表、標單位</li>
+          <li><b>解讀</b>：數據說了什麼</li>
+        </ol>
+      </div>
+    </div>
+    <div class="hint">👆 點一下作品可以放大欣賞，左右切換下一張</div>
+  </section>
+</div>
+</div>
+
+<script src="common.js"></script>
+<script>
+  addSymbols(document.getElementById('page'), 14);
+  const grid = document.getElementById('grid'), N = 13;
+  const list = Array.from({ length: N }, (_, i) => ({ src: `assets/stats/s${String(i + 1).padStart(2, '0')}.jpg`, cap: `得獎作品 ${i + 1} / ${N}` }));
+  const infos = [...grid.children];
+  list.forEach((it, i) => {
+    const b = document.createElement('button'); b.className = 'work';
+    b.innerHTML = `<img src="assets/stats/t${String(i + 1).padStart(2, '0')}.jpg" alt="得獎作品 ${i + 1}"><span class="no">${i + 1}</span>`;
+    b.onclick = () => lightbox(list, i);
+    grid.insertBefore(b, infos[0]);
+  });
+  // 兩張說明卡也可以點開放大
+  infos.forEach(card => card.onclick = () => {
+    const m = document.createElement('div'); m.className = 'modal';
+    const big = card.cloneNode(true); big.classList.add('big');
+    const x = document.createElement('button'); x.className = 'close'; x.textContent = '✕';
+    const close = () => { m.remove(); document.removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') close(); };
+    m.append(big, x); m.onclick = e => { if (e.target === m) close(); }; x.onclick = close;
+    document.addEventListener('keydown', esc);
+    document.body.appendChild(m);
+  });
+</script>
+</body>
+</html>

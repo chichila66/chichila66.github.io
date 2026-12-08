@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嘉義市立民生國民中學｜數學領域成果展示</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .home-page { padding: 0; }
+  .hero { position: absolute; left: 0; right: 0; top: 40px; text-align: center; }
+  .hero .school { font-size: 36px; font-weight: 700; letter-spacing: .3em; margin: 0; }
+  .hero h1 { font-size: 92px; font-weight: 900; letter-spacing: .18em; margin: 6px 0 0; color: var(--ink); line-height: 1.2; padding-left: .18em; }
+  .hero h1 span { color: var(--blue); }
+  .hero h1 em { font-style: normal; color: var(--teal-dark); }
+  .hero .bar { width: 760px; height: 8px; background: var(--blue); margin: 14px auto 0; border-radius: 4px; position: relative; }
+  .hero .bar::before, .hero .bar::after { content: ""; position: absolute; top: -6px; width: 20px; height: 20px; border-radius: 50%; background: var(--teal); }
+  .hero .bar::before { left: -30px; } .hero .bar::after { right: -30px; }
+
+  .menu { position: absolute; left: 110px; right: 110px; top: 300px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px; }
+  .item { display: block; text-decoration: none; color: var(--ink); background: var(--card); border-radius: 26px; overflow: hidden;
+    box-shadow: 0 10px 0 rgba(74,88,166,.25); transition: transform .15s, box-shadow .15s; }
+  .item:hover { transform: translateY(-8px); box-shadow: 0 18px 0 rgba(74,88,166,.25); }
+  .item:active { transform: translateY(2px); box-shadow: 0 4px 0 rgba(74,88,166,.25); }
+  .item .icon { height: 175px; display: flex; align-items: center; justify-content: center; background: rgba(108,200,160,.22); }
+  .item .icon svg { height: 140px; }
+  .item .txt { padding: 16px 20px 18px; text-align: center; }
+  .item .cat { display: inline-block; background: var(--teal); color: #fff; font-weight: 700; font-size: 22px; padding: 4px 20px; border-radius: 999px; letter-spacing: .15em; }
+  .item .name { font-size: 40px; font-weight: 900; margin-top: 6px; letter-spacing: .12em; }
+  .item .go { font-size: 18px; color: var(--blue); font-weight: 700; margin-top: 6px; }
+  .motto { position: absolute; left: 110px; right: 110px; bottom: 44px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .motto li { background: rgba(255,250,240,.82); border-radius: 18px; padding: 22px 12px; text-align: center; border-top: 6px solid var(--teal); box-shadow: 0 5px 0 rgba(74,88,166,.18); }
+  .motto .n { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 900; font-size: 19px; align-items: center; justify-content: center; margin-bottom: 8px; font-family: "Times New Roman", serif; }
+  .motto .a { font-size: 21px; font-weight: 700; line-height: 1.5; }
+  .motto .b { font-size: 21px; font-weight: 900; line-height: 1.5; color: var(--blue); }
+</style>
+</head>
+<body class="no-nav">
+<div id="viewport">
+<div id="stage">
+  <section class="page home-page paper" id="home">
+    <div class="hero">
+      <p class="school">嘉義市立民生國民中學</p>
+      <h1>數學<span>領域</span><em>成果展示</em></h1>
+      <div class="bar"></div>
+    </div>
+
+    <nav class="menu">
+      <a class="item" href="soma/index.html">
+        <div class="icon">
+          <!-- 立方體 -->
+          <svg viewBox="0 0 200 200">
+            <g stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round">
+              <polygon points="100,20 170,58 100,96 30,58" fill="#f6cf1d"/>
+              <polygon points="30,58 100,96 100,180 30,142" fill="#1f6fe0"/>
+              <polygon points="100,96 170,58 170,142 100,180" fill="#e53935"/>
+              <path d="M53,46 L123,84 M77,33 L147,71 M53,70 L123,32 M77,83 L147,45" fill="none" stroke-width="2"/>
+              <path d="M30,86 L100,124 M30,114 L100,152 M53,70 L53,154 M77,83 L77,167" fill="none" stroke-width="2"/>
+              <path d="M100,124 L170,86 M100,152 L170,114 M123,84 L123,168 M147,71 L147,155" fill="none" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="txt"><span class="cat">課程設計</span><div class="name">索馬立方</div><div class="go">動手拼拼看 ➜</div></div>
+      </a>
+
+      <a class="item" href="stats.html">
+        <div class="icon">
+          <!-- 統計圖 -->
+          <svg viewBox="0 0 200 200">
+            <line x1="25" y1="175" x2="185" y2="175" stroke="#1d1d1f" stroke-width="4"/>
+            <line x1="25" y1="175" x2="25" y2="20" stroke="#1d1d1f" stroke-width="4"/>
+            <rect x="40" y="110" width="28" height="65" fill="#1f6fe0" stroke="#1d1d1f" stroke-width="3"/>
+            <rect x="80" y="70" width="28" height="105" fill="#2fb84a" stroke="#1d1d1f" stroke-width="3"/>
+            <rect x="120" y="95" width="28" height="80" fill="#f6cf1d" stroke="#1d1d1f" stroke-width="3"/>
+            <rect x="160" y="40" width="22" height="135" fill="#e53935" stroke="#1d1d1f" stroke-width="3"/>
+            <polyline points="54,95 94,55 134,80 171,25" fill="none" stroke="#4a58a6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="54" cy="95" r="6" fill="#4a58a6"/><circle cx="94" cy="55" r="6" fill="#4a58a6"/><circle cx="134" cy="80" r="6" fill="#4a58a6"/><circle cx="171" cy="25" r="6" fill="#4a58a6"/>
+          </svg>
+        </div>
+        <div class="txt"><span class="cat">領域活動</span><div class="name">統計圖表</div><div class="go">欣賞得獎作品 ➜</div></div>
+      </a>
+
+      <a class="item" href="contest.html">
+        <div class="icon">
+          <!-- 獎盃 + 數學符號 -->
+          <svg viewBox="0 0 200 200">
+            <path d="M60,30 H140 V80 A40,40 0 0 1 60,80 Z" fill="#f6cf1d" stroke="#1d1d1f" stroke-width="4"/>
+            <path d="M60,42 H35 V60 A28,28 0 0 0 63,88" fill="none" stroke="#1d1d1f" stroke-width="4"/>
+            <path d="M140,42 H165 V60 A28,28 0 0 1 137,88" fill="none" stroke="#1d1d1f" stroke-width="4"/>
+            <rect x="92" y="118" width="16" height="30" fill="#f6cf1d" stroke="#1d1d1f" stroke-width="4"/>
+            <rect x="62" y="148" width="76" height="24" rx="4" fill="#4a58a6" stroke="#1d1d1f" stroke-width="4"/>
+            <text x="100" y="86" text-anchor="middle" font-size="48" font-weight="900" font-family="Times New Roman, serif" fill="#1d1d1f">Σ</text>
+          </svg>
+        </div>
+        <div class="txt"><span class="cat">思考鍛鍊</span><div class="name">數學競賽</div><div class="go">看看榮譽榜 ➜</div></div>
+      </a>
+    </nav>
+
+    <ul class="motto">
+      <li><div class="a">用圖表讀懂生活</div><div class="b">讓數學學以致用</div></li>
+      <li><div class="a">用組木動手探索</div><div class="b">讓抽象變得具體</div></li>
+      <li><div class="a">用數位工具共學</div><div class="b">讓教學與時俱進</div></li>
+      <li><div class="a">用競賽搭建舞台</div><div class="b">讓每個孩子發光</div></li>
+      <li><div class="a">用數學鍛鍊思考</div><div class="b">讓孩子邁向未來</div></li>
+    </ul>
+  </section>
+</div>
+</div>
+<script src="common.js"></script>
+<script>addSymbols(document.getElementById('home'), 20);</script>
+</body>
+</html>
