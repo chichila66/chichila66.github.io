@@ -37,10 +37,31 @@ function showPiece(id) {
 
 /* ===== 導覽列標示目前區塊 ===== */
 const navLinks = $$('.topnav a');
-const secObs = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id && !a.classList.contains('brand')));
-}), { rootMargin: '-45% 0px -50% 0px' });
-$$('section.slide').forEach(s => secObs.observe(s));
+const PAGES = $$('section.slide').map(s => s.id);
+const TITLES = { cover: '首頁', what: '是甚麼？', origin: '怎麼來的？', why: '為什麼是這七塊？', quiz: '闖關挑戰', more: '還能拼什麼？' };
+/* 每頁下方加上「上一頁／下一頁」 */
+PAGES.forEach((id, i) => {
+  const bar = el('div', 'pager');
+  bar.innerHTML = (i > 0 ? `<a class="btn ghost" href="#${PAGES[i-1]}">◀ 上一頁：${TITLES[PAGES[i-1]]}</a>` : '<span></span>') +
+                  (i < PAGES.length - 1 ? `<a class="btn" href="#${PAGES[i+1]}">下一頁：${TITLES[PAGES[i+1]]} ▶</a>` : `<a class="btn" href="#cover">回首頁 ⌂</a>`);
+  document.getElementById(id).appendChild(bar);
+});
+function showPage(id) {
+  if (!PAGES.includes(id)) id = 'cover';
+  $$('section.slide').forEach(s => s.classList.toggle('current', s.id === id));
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id && !a.classList.contains('brand')));
+  window.scrollTo(0, 0);
+}
+/* 依螢幕大小等比例縮放 1600×900 畫布，整頁一次看完不必捲動 */
+function fitStage() {
+  const vp = $('#viewport'), s = Math.min(vp.clientWidth / 1600, vp.clientHeight / 900);
+  $('#stage').style.transform = `scale(${s})`;
+  for (const v of VIEWERS) v._resize();
+}
+window.addEventListener('resize', fitStage);
+fitStage();
+window.addEventListener('hashchange', () => { showPage(location.hash.slice(1)); for (const v of VIEWERS) v._resize(); });
+showPage(location.hash.slice(1));
 
 /* ===== 封面：會轉動、可拆開的索馬立方 ===== */
 (function cover() {
@@ -206,7 +227,7 @@ function makeQuiz(root, cfg) {
   };
 }
 
-const Q1 = [[0,0,0],[1,0,0],[0,1,0],[1,1,0],[1,2,0],[0,1,1],[1,1,1]];
+const Q1 = [[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,2,0],[1,2,0],[0,1,1],[1,1,1]];
 const Q2 = [[0,0,0],[1,0,0],[2,0,0],[0,1,0],[1,1,0],[0,2,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1],[0,0,2]];
 makeQuiz($('#stage0'), { idx: 0, num: 1, k: 2, shape: Q1, text: '這個形狀是用哪兩塊拼成呢？', yaw: -0.55, pitch: 0.62 });
 makeQuiz($('#stage1'), { idx: 1, num: 2, k: 3, shape: Q2, text: '這個形狀是用哪三塊拼成呢？<br><small>（可以先數數看共有幾個小方塊）</small>', yaw: -2.36, pitch: 0.6 });
@@ -252,6 +273,6 @@ $$('.zoomable').forEach(i => i.onclick = () => showImage(i.src));
 
 /* ===== 閒置 3 分鐘自動回到封面（展場用） ===== */
 let idleT;
-const resetIdle = () => { clearTimeout(idleT); idleT = setTimeout(() => { closeModal(); window.scrollTo({ top: 0, behavior: 'smooth' }); }, 180000); };
+const resetIdle = () => { clearTimeout(idleT); idleT = setTimeout(() => { closeModal(); location.hash = '#cover'; }, 180000); };
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => window.addEventListener(ev, resetIdle, { passive: true }));
 resetIdle();
