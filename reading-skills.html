@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>閱讀技巧小教室</title>
+<meta name="claude:search" content="給小學高年級學生的互動閱讀測驗教室，由貓頭鷹老師帶著一步步練習九個閱讀答題技巧：先看題目、邊讀邊畫線、主旨看頭尾、找證據、詞語放回原句、推論、否定題逐一對照、新詩線索、圖表題。每一關讀一篇短文，在文章上點句子畫線、圈否定字、判斷選項，最後用協同考古題原題做限時綜合挑戰，每題提示該用哪一招並記錄錯因。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 溫暖、耐心的家教老師，鼓勵但講清楚陷阱
+   IDEA: 一張正在被老師批改的閱讀考卷——螢光筆畫線、紅筆圈字、打勾打叉
+   PICTURE: 左邊是會被畫線的文章紙，右邊是老師的對話與題目
+   COLOUR and TYPE: 白紙＋墨色字，螢光黃畫線、老師紅筆、深綠表示答對；霞鶩文楷當老師的字，思源宋體當課文
+   LAYOUT: 首頁是九格關卡＋綜合挑戰＋家長紀錄；關卡頁兩欄（手機上下堆疊） */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf8,#16191d);--paper:light-dark(#ffffff,#1f242a);--ink:light-dark(#1f2430,#ebe8e1);--soft:light-dark(#5d6472,#a9adb5);
+--line:light-dark(#e3e1da,#343a42);--hl:light-dark(#ffe66b,#7a6516);--red:light-dark(#d23a2a,#ff7a6a);--ok:light-dark(#1d7a5f,#5fd3ad);
+--okbg:light-dark(#e4f4ee,#173a30);--badbg:light-dark(#fde9e6,#43221e);--band:light-dark(#1f5f57,#123a35);--bandink:#f4f1e8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{background:var(--band);color:var(--bandink);padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font:700 24px/1.2 "LXGW WenKai TC",serif;margin:0;flex:1}
+.top button{background:transparent;border:1.5px solid #f4f1e899;color:var(--bandink);border-radius:999px;padding:6px 16px;min-height:40px}
+.timer{font:700 20px/1 "Noto Sans TC";font-variant-numeric:tabular-nums;background:#0003;border-radius:8px;padding:8px 12px}
+.timer.over{background:var(--red)}
+main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px) 60px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-bottom:26px}
+.owl{width:84px;height:84px;flex:none}
+.say{font:400 19px/1.75 "LXGW WenKai TC",serif;background:var(--paper);border:1.5px solid var(--line);border-radius:4px 18px 18px 18px;padding:14px 18px}
+.say b{color:var(--red)}
+h2{font:700 clamp(26px,4vw,36px)/1.15 "LXGW WenKai TC",serif;margin:0 0 6px;text-wrap:balance}
+h3{font:700 20px/1.3 "LXGW WenKai TC",serif;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:150px;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--ink)}
+.card .no{font:700 38px/1 "LXGW WenKai TC",serif;color:var(--red)}
+.card .nm{font-weight:700;font-size:18px}
+.card .ex{color:var(--soft);font-size:14px;line-height:1.5;flex:1}
+.stars{color:#e0a100;letter-spacing:2px;font-size:18px}.stars i{color:var(--line);font-style:normal}
+.card.final{grid-column:1/-1;background:var(--band);color:var(--bandink);border:0;min-height:0}
+.card.final .ex{color:#f4f1e8cc}.card.final .no{color:var(--hl)}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--soft);font-size:14px}
+.lhead{margin-bottom:16px}.lhead p{margin:0;color:var(--soft)}
+.badge{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:0 10px;font-size:15px;margin-bottom:6px}
+.dots{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.dots span{width:26px;height:6px;border-radius:3px;background:var(--line)}
+.dots .d{background:var(--ok)}.dots .c{background:var(--red)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.sheet{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:22px 26px;box-shadow:0 2px 0 var(--line),0 14px 30px -22px #0006;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+.sheet h4{font:500 21px/1.4 "Noto Serif TC",serif;text-align:center;margin:0 0 12px}
+.sheet p{font:500 18px/2.05 "Noto Serif TC",serif;margin:0 0 10px;text-indent:2em}
+.sheet.poem p{text-indent:0;margin:0;padding-left:1em}
+.s{border-radius:3px;padding:2px 0;transition:background .2s}
+.pick .s{cursor:pointer;background-image:linear-gradient(var(--line),var(--line));background-size:100% 1.5px;background-repeat:no-repeat;background-position:0 100%}
+.pick .s:hover{background-color:light-dark(#fff6c4,#3c3410)}
+.s.hl{background-color:var(--hl);background-image:none}
+.s.no{background-color:var(--badbg);animation:shake .35s}
+.cover{border:2px dashed var(--line);border-radius:10px;padding:40px 20px;text-align:center;color:var(--soft);font:400 19px/1.6 "LXGW WenKai TC",serif}
+.coach{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start}
+.row .owl{width:46px;height:46px}
+.done{font-size:15px;color:var(--soft);border-left:3px solid var(--ok);padding:4px 12px;background:var(--paper);border-radius:0 8px 8px 0}
+.done b{color:var(--ok)}
+.q{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px 18px}
+.q .qt{font-weight:700;margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:baseline;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .l{font-weight:700;flex:none}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--red);text-decoration:line-through;text-decoration-color:var(--red)}
+.opt.sel{border-color:var(--ink);border-width:2.5px;background:light-dark(#fff6c4,#3c3410)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:16px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 26px;min-height:46px;font-weight:700;align-self:flex-start;margin-top:12px}
+.go.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hint{font-size:15px;color:var(--red);font-weight:700}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.jrow .jb{display:flex;gap:6px;flex-wrap:wrap}
+.jrow button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;min-height:42px;font-size:15px}
+.jrow .fb{grid-column:1/-1;margin:0}
+.words{display:flex;flex-wrap:wrap;gap:4px;font-size:22px}
+.words button{background:none;border:0;padding:6px 6px;border-radius:50%;min-height:44px}
+.circled{outline:3px solid var(--red);outline-offset:-2px;color:var(--red)}
+.neg{cursor:pointer;border-radius:40%;padding:0 2px}
+.notes{margin:10px 0 0;padding-left:1.2em;font-size:16px}.notes li{margin:4px 0}
+.big{font:700 clamp(40px,7vw,64px)/1 "LXGW WenKai TC",serif;color:var(--red)}
+.pop{animation:pop .5s}
+.fq{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.fq .unsure{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--soft);margin-top:8px;min-height:40px}
+.fq .unsure input{width:20px;height:20px}
+.causes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.causes button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 14px;min-height:40px;font-size:15px}
+.causes button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--soft);color:var(--soft);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.steps{margin:6px 0 0;padding-left:1.3em}
+.fwrap{max-width:880px;margin:0 auto}
+.fsheet{position:static;max-height:none;box-shadow:none;margin-bottom:14px;padding:16px 20px}
+.fsheet p{font-size:17px;line-height:1.95}.fsheet .by{text-align:right;text-indent:0;font-size:14px;color:var(--soft)}
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.lab{border:1.5px solid var(--ink);display:flex;flex-direction:column;padding:8px 10px;font:500 15px/1.65 "Noto Serif TC",serif}
+.tip{margin-top:10px;padding:8px 12px;border-left:4px solid var(--red);background:var(--badbg);border-radius:0 8px 8px 0;font-size:15px}
+.tip b{color:var(--red)}
+.why{margin-top:10px;padding:10px 14px;border-radius:10px;border:1.5px dashed var(--ok);font-size:16px}
+.why b{color:var(--ok)}
+.src{font-size:13px;color:var(--soft);margin-bottom:4px}
+.mine{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--red);text-decoration:none;display:inline-block}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}.sheet{position:static;max-height:none}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.owl{width:64px;height:64px}.sheet{padding:18px 16px}.sheet p{font-size:17px}.jrow{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>閱讀技巧小教室</h1>
+  <span class="timer" id="timer" hidden>0:00</span>
+  <button id="homeBtn" hidden>回首頁</button>
+</header>
+<main id="app"><p>老師正在準備教室……</p></main>
+<template id="owlT"><svg class="owl" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 22 L22 8 L30 20Z M66 22 L58 8 L50 20Z" fill="#7a5a3c"/><ellipse cx="40" cy="46" rx="29" ry="31" fill="#8f6b48"/><ellipse cx="40" cy="56" rx="18" ry="19" fill="#ead9bd"/><circle cx="28" cy="34" r="11" fill="#fff"/><circle cx="52" cy="34" r="11" fill="#fff"/><circle cx="28" cy="34" r="11.5" fill="none" stroke="#1f2430" stroke-width="2.5"/><circle cx="52" cy="34" r="11.5" fill="none" stroke="#1f2430" stroke-width="2.5"/><path d="M39.5 34h1" stroke="#1f2430" stroke-width="3"/><circle cx="30" cy="35" r="4.5" fill="#1f2430"/><circle cx="50" cy="35" r="4.5" fill="#1f2430"/><circle cx="31.5" cy="33.5" r="1.4" fill="#fff"/><circle cx="51.5" cy="33.5" r="1.4" fill="#fff"/><path d="M36 43 L44 43 L40 50Z" fill="#f0a030"/><path d="M30 60 q4 3 8 0 M42 66 q4 3 8 0 M33 70 q4 3 8 0" stroke="#c9b08c" stroke-width="2" fill="none"/></svg></template>
+<script>
+{
+const KEY='reading-coach-v1';
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.stars&&v.tests)return v}catch(e){}return{stars:{},tests:[]}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S=load();
+const $=s=>document.querySelector(s);
+const app=$('#app'),timerEl=$('#timer'),homeBtn=$('#homeBtn');
+const owl=()=>$('#owlT').innerHTML;
+const ABCD='ABCD';
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+
+/* ---------- 九招課程（文章皆為原創練習短文） ---------- */
+const L=[
+{name:'先看題目，再讀文章',ex:'先知道要找什麼，讀文章時才不會白讀。',hide:true,
+ title:'外婆的燉湯',paras:[
+ ['外婆做菜從來不趕時間。','她常說：「火大，外面焦了，裡面還是生的；火小，慢慢燉，味道才會跑進去。」','我一直以為，這只是做菜的道理。'],
+ ['月考前一晚，我想一口氣把三課課文背完，結果越背越亂，連第一課都忘了。','外婆端來一碗湯，看了看我，笑著說：「讀書跟燉湯一樣，一次丟太多料下去，鍋子會滿出來。」'],
+ ['那天晚上，我每背完一段，就停下來喝一口湯，想一想剛才背了什麼。','隔天考試時，那些句子竟然一句一句浮了出來。']],
+ steps:[
+ {t:'say',x:'這一關，我先把文章<b>蓋起來</b>！很多人拿到考卷就從第一個字讀到最後一個字，讀完才看題目，結果又要回頭重讀，時間就不夠了。<b>先看題目，就像出門前先知道要買什麼。</b>'},
+ {t:'choice',q:'題目是：「文中外婆的『燉湯道理』，用在讀書上是什麼意思？」<br>還沒看文章喔！先想想：等一下讀文章時，你要<b>專心找什麼</b>？',o:[
+  ['文章裡出現了哪些菜',0,'菜名不是題目問的重點，讀到可以快速帶過。'],
+  ['外婆說了什麼把「燉湯」和「讀書」連在一起的話',1,'對！題目有兩個關鍵：燉湯、讀書。等一下讀到這兩個詞一起出現的地方，就要放慢。'],
+  ['文章總共有幾段',0,'段數和答案無關，不用花時間數。'],
+  ['作者是幾年級',0,'題目沒有問，不用找。']]},
+ {t:'say',reveal:1,x:'很好！現在帶著任務讀左邊的文章。讀到「燉湯」和「讀書」一起出現的地方，記得放慢。'},
+ {t:'pick',q:'找到了嗎？在文章上點一下：外婆把「燉湯」和「讀書」連在一起說的那一句。',a:[4],fb:{1:'這句外婆在講火候，還沒提到讀書喔。往下找。',3:'這句是作者自己背書的狀況，不是外婆說的話。'},ok:'就是這句！「讀書跟燉湯一樣，一次丟太多料下去，鍋子會滿出來。」'},
+ {t:'choice',q:'文中外婆的「燉湯道理」，用在讀書上是什麼意思？',o:[
+  ['讀書要趁熱，越快讀完越好',0,'剛好相反！外婆說一次丟太多料會滿出來，就是叫你不要貪快。'],
+  ['一次不要塞太多，要一段一段慢慢消化',1,'答對！最後一段也證明了：作者每背一段就停下來想，隔天全記得。'],
+  ['讀書累了要喝湯補充體力',0,'這是只看到字面上的「湯」。題目問的是道理，不是真的叫你喝湯。'],
+  ['考試前一晚再準備最有效',0,'文章沒這樣說，作者前一晚一口氣背，反而越背越亂。']]},
+ {t:'say',x:'記住第 1 招：<b>先看題目，再讀文章</b>。帶著問題去讀，眼睛就知道要停在哪裡。考試時，先把這篇的所有題目掃過一遍，再開始讀文章。'}]},
+
+{name:'邊讀邊畫線',ex:'題目的關鍵詞，在文章出現的地方畫起來。',
+ title:'會打暗號的小燈',paras:[
+ ['夏天的夜晚，溪邊常有點點亮光飄來飄去。','那是螢火蟲，牠們的腹部末端有一個發光器。'],
+ ['很多人以為螢火蟲發光是為了照路，其實不是。','科學家發現，螢火蟲發光主要是為了和同伴溝通，尤其是吸引另一半。','不同種類的螢火蟲，閃光的快慢和次數都不一樣，就像各自的暗號。'],
+ ['可惜，城市的燈光越來越亮，蓋過了螢火蟲的閃光。','牠們找不到彼此，數量也就越來越少。']],
+ steps:[
+ {t:'say',x:'第 2 招：<b>邊讀邊畫線</b>。先抓出題目裡的關鍵詞，讀文章時它一出現就畫起來。回頭找答案時，一眼就看到。'},
+ {t:'choice',q:'題目：「根據本文，螢火蟲發光的<b>主要目的</b>是什麼？」這題的關鍵詞是哪一組？',o:[
+  ['夏天、溪邊',0,'這是開頭的場景，題目沒有問。'],
+  ['螢火蟲、發光、主要目的',1,'沒錯！尤其是「主要目的」：文章可能會講好幾種說法，要找「主要」的那個。'],
+  ['城市、燈光',0,'這是後面講數量變少的原因，和「發光的目的」不一樣。']]},
+ {t:'pick',q:'在文章上點出回答「發光的主要目的」的那一句，把它畫起來。',a:[3],fb:{2:'小心！這句說「很多人以為……其實不是」，是作者要推翻的說法——這是陷阱句！',1:'這句講發光器的位置，不是目的。',4:'很接近了！這句講閃光像暗號，但「主要」兩個字在前一句。'},ok:'畫到了！「主要是為了和同伴溝通，尤其是吸引另一半。」'},
+ {t:'choice',q:'根據本文，螢火蟲發光的主要目的是什麼？',o:[
+  ['照亮前方的道路',0,'這就是剛才那句陷阱：「很多人以為……其實不是」。有畫線就不會被騙！'],
+  ['嚇跑想吃牠的敵人',0,'文章完全沒有提到敵人。'],
+  ['吸收城市的燈光',0,'文章說城市燈光「蓋過」閃光，不是吸收。'],
+  ['和同伴溝通、吸引另一半',1,'答對！答案就在你畫線的那一句。']]},
+ {t:'pick',q:'再練一次。題目：「螢火蟲為什麼越來越少？」關鍵詞是「越來越少」，點出你要畫線的句子。',a:[5,6],fb:{0:'這是開頭，還沒講到數量。',2:'這句在講發光的目的。'},ok:'對！第 3 段：城市燈光太亮，蓋過閃光，螢火蟲找不到彼此，所以越來越少。'},
+ {t:'say',x:'有沒有發現？<b>「很多人以為……其實不是」</b>是出題老師最愛的陷阱。畫線時要畫「其實」後面真正的答案。'}]},
+
+{name:'主旨看頭尾',ex:'文章最後的感想，通常就是主旨。',
+ title:'巷口的修鞋攤',paras:[
+ ['我家巷口有一個小小的修鞋攤，老伯在那裡坐了三十年。'],
+ ['他修鞋很慢，每一針都要拉緊、檢查，再拉緊一次。','有客人嫌他慢，他只是抬起頭說：「鞋子要陪人走很遠的路，我不能讓它半路散掉。」','有一次我的球鞋開口，他整整修了一個下午，後來那雙鞋陪我跑完了整個國小。'],
+ ['長大後，我當了老師。','每次改作業改到想偷懶的時候，我就會想起老伯那雙布滿厚繭的手。','我告訴自己：每一本作業簿，也要陪學生走很遠的路。']],
+ steps:[
+ {t:'say',x:'第 3 招：<b>主旨看頭尾</b>。文章中間通常在說故事、舉例子；作者真正想說的感想，多半放在<b>最後一段</b>。'},
+ {t:'pick',q:'哪一句最像作者自己的「感想」？在文章上點點看。',a:[6],fb:{0:'開頭在介紹人物，還沒說感想。',2:'這是老伯說的話，很重要，但它是故事的一部分。作者自己的感想在更後面。',3:'這是發生的事情，不是感想。',4:'這句交代作者長大了，再往下看。',5:'很接近！這句是「想起」老伯，下一句才是作者告訴自己的道理。'},ok:'對！最後一句——作者把老伯的精神，用在自己的工作上。'},
+ {t:'choice',q:'本文的主旨是什麼？',o:[
+  ['修鞋攤生意不好，老伯很辛苦',0,'文章沒說生意不好，這是自己想出來的。'],
+  ['做事要快，才有效率',0,'剛好相反，老伯就是慢慢修。'],
+  ['老伯的手因為工作而長滿厚繭',0,'這是真的，但它只是文章裡的一個小細節，包不住整篇。'],
+  ['認真對待自己的工作，因為它會影響別人很久',1,'答對！老伯對鞋子、作者對作業簿，是同一個道理：敬業。']]},
+ {t:'say',x:'主旨題最常見的陷阱是<b>「文章裡的一個細節」</b>：它沒有錯，但太小。選主旨時問自己：這個答案能不能把頭、中、尾都包起來？'}]},
+
+{name:'答案要有證據',ex:'選項一定要是文章有寫、或推得出來的。',
+ title:'竹子的前四年',paras:[
+ ['有一種竹子，種下後的前四年，地面上幾乎看不出變化，只冒出一點點小芽。','路過的人都說：「這塊地是不是白種了？」'],
+ ['種竹子的阿伯卻一點也不著急。','他知道，這四年竹子正在地底下拚命長根，根可以往四面八方延伸好幾公尺。'],
+ ['到了第五年，竹子突然一天可以長高幾十公分，短短幾個星期，就長成一片高高的竹林。']],
+ steps:[
+ {t:'say',x:'第 4 招：<b>答案要有證據</b>。選項一定要是文章「有寫」或「推得出來」的。有些選項像名言佳句，聽起來很有道理，可是文章根本沒說——<b>那就要刪掉</b>！'},
+ {t:'judge',q:'下面每個說法，回文章找一找：有證據，還是沒寫／寫相反？',lb:['有證據','沒寫或相反'],it:[
+  ['竹子前幾年看起來沒長，其實在地下努力長根',0,'有證據！第 2 段寫「這四年竹子正在地底下拚命長根」。'],
+  ['一棵樹要長得更高，根就必須深入黑暗',1,'這句像名言、很好聽，但文章講的是竹子，也沒提到「黑暗」。沒寫就刪！'],
+  ['竹子的根是所有植物裡最長的',1,'文章只說根延伸好幾公尺，沒有和「所有植物」比較過。'],
+  ['阿伯第五年才開始種竹子',1,'和文章相反：前四年就種下了，第五年是突然長高。']]},
+ {t:'choice',q:'根據本文，下列何者正確？',o:[
+  ['一棵樹要長得更高，根就必須深入黑暗',0,'好聽，但文章沒寫！'],
+  ['竹子的根是所有植物裡最長的',0,'文章沒有比較。'],
+  ['竹子前幾年看起來沒長，其實在地下努力長根',1,'答對！證據在第 2 段。'],
+  ['阿伯第五年才開始種竹子',0,'和文章相反。']]},
+ {t:'say',x:'考試時，可以在選項旁邊寫上<b>「第幾段」</b>當作證據。<b>找不到段落的選項，再好聽也不能選。</b>'}]},
+
+{name:'詞語放回原句',ex:'問詞語的意思，要看前後句，不能只看字面。',
+ title:'冷板凳',paras:[
+ ['阿傑是籃球隊裡個子最小的球員。','整整一季，他都在坐冷板凳，每場比賽只能在場邊幫隊友遞毛巾、倒開水。'],
+ ['但他沒有放棄，每天提早一個小時到球場練投籃。','到了最後一場比賽，教練終於喊出他的名字，讓他上場。','他投進的那一球，讓全場觀眾都站了起來。']],
+ steps:[
+ {t:'say',x:'第 5 招：<b>詞語放回原句</b>。題目問「文中的某個詞是什麼意思」，答案常常<b>不是字面意思</b>。要把詞放回句子裡，看它前後在說什麼。'},
+ {t:'say',x:'題目：「文中『坐冷板凳』是什麼意思？」<br>只看字面，好像是「坐在很冰的椅子上」——出題老師最喜歡拿字面意思當陷阱！我們回文章看看。'},
+ {t:'pick',q:'點出「坐冷板凳」所在的那一句。',a:[1],fb:{0:'這句說他個子小，是背景。',3:'這句是最後終於上場——反過來想，也證明他之前「沒上場」！不過先找詞語所在的那句。',2:'這句講他練習，還沒提到這個詞。'},ok:'這句的後半說「每場比賽只能在場邊幫隊友遞毛巾、倒開水」——也就是沒有上場打球。'},
+ {t:'choice',q:'文中「坐冷板凳」是什麼意思？',o:[
+  ['坐在很冰冷的椅子上',0,'這是字面意思，是陷阱！文章講的是比賽，不是椅子的溫度。'],
+  ['負責幫球隊倒水的工作',0,'倒水是他在場邊做的事，但不是這個詞的意思。這種「一半對」的選項最會騙人。'],
+  ['沒有被派上場比賽，只能在旁邊等',1,'答對！「只能在場邊」、「終於……讓他上場」都是證據。'],
+  ['被教練處罰站在場邊',0,'文章沒說他被處罰。']]},
+ {t:'say',x:'記住：<b>詞語題往前看一句、往後看一句。</b>就像「小人物」不是看不起人，而是指平凡的人；「冷板凳」也不是椅子冷。'}]},
+
+{name:'推論題想「為什麼這樣說」',ex:'有些話的意思沒有直接寫出來，要自己推。',
+ title:'爸爸的炒蛋',paras:[
+ ['母親節那天，爸爸說要讓媽媽休息，由他來做晚餐。'],
+ ['廚房裡傳出乒乒乓乓的聲音，還飄出一股焦味。','過了好久，爸爸端出一盤黑漆漆的炒蛋，得意地說：「趁熱吃！」'],
+ ['全家人看著盤子，安靜了好一會兒。','弟弟慢慢舉起手說：「爸爸，我覺得……今天可以叫外送。」','媽媽笑到眼淚都流出來了。']],
+ steps:[
+ {t:'say',x:'第 6 招：<b>推論題想「為什麼這樣說」</b>。有些話的真正意思，作者不會直接寫出來，要從<b>發生了什麼事</b>去推。'},
+ {t:'pick',q:'弟弟為什麼說「可以叫外送」？先找線索：點一句說明<b>炒蛋怎麼了</b>的句子。',a:[1,2],fb:{0:'這是事情的開頭，還沒講到炒蛋。',3:'全家安靜也是線索（大家不知道怎麼開口），但先找炒蛋本身怎麼了。',4:'這是弟弟說的話，我們要找的是「為什麼」他這樣說。',5:'媽媽的反應也能幫忙，但先找炒蛋本身。'},ok:'對！「焦味」、「黑漆漆」都是線索：炒蛋燒焦了。'},
+ {t:'choice',q:'弟弟說「今天可以叫外送」，真正的意思是什麼？',o:[
+  ['委婉地表示爸爸的炒蛋燒焦了，不太能吃',1,'答對！焦味、黑漆漆、全家安靜 → 弟弟用「叫外送」婉轉地說出來。'],
+  ['弟弟很想吃外送的炸雞',0,'文章沒提到炸雞，這是自己想像的。'],
+  ['弟弟想幫爸爸省下買菜的錢',0,'叫外送反而要花錢，而且和線索無關。'],
+  ['弟弟覺得母親節應該全家出去慶祝',0,'弟弟說的是叫外送，不是出去，也找不到證據。']]},
+ {t:'say',x:'推論三步驟：<b>① 發生了什麼事 → ② 說話的人心裡在想什麼 → ③ 選有線索支持的答案</b>。最後媽媽笑到流淚，也證明大家都聽懂了弟弟的意思。'}]},
+
+{name:'「不是／錯誤」題逐一對照',ex:'每個選項都回文章對一次，找出沒寫或寫相反的。',
+ title:'海龜回家',paras:[
+ ['海龜一生大部分的時間都在海裡游。','只有到了產卵的季節，母海龜才會在夜晚爬上沙灘。'],
+ ['牠用後腳挖出一個深洞，一次產下大約一百顆蛋，再把沙子蓋好。','接著，母海龜就回到大海，從來不會回頭照顧。'],
+ ['小海龜破殼後，會朝著月光照在海面上的亮處爬去。','然而，海邊的路燈常常讓小海龜迷失方向，爬向馬路。']],
+ steps:[
+ {t:'say',x:'第 7 招：<b>「不是／錯誤」題逐一對照</b>。這種題目最容易粗心！第一步，一定要先把否定字<b>圈起來</b>：不、錯誤、無法、並非……'},
+ {t:'circle',q:'點一下題目裡的否定字，把它圈起來：',w:['關於','海龜','，','下列','敘述','何者','「錯誤」','？'],a:6,ok:'圈起來了！看到「錯誤」就提醒自己：要找的是<b>文章沒寫、或寫相反</b>的那一個。'},
+ {t:'judge',q:'每個選項都回文章對一次：',lb:['文章有寫','沒寫或相反'],it:[
+  ['母海龜會在夜晚爬上沙灘產卵',0,'第 1 段有寫。'],
+  ['母海龜產卵後會留下來照顧小海龜',1,'相反！第 2 段寫「從來不會回頭照顧」。'],
+  ['小海龜會朝著海面的亮處爬',0,'第 3 段有寫。'],
+  ['路燈可能讓小海龜走錯方向',0,'第 3 段有寫。']]},
+ {t:'choice',q:'關於海龜，下列敘述何者<span class="circled">「錯誤」</span>？',o:[
+  ['母海龜會在夜晚爬上沙灘產卵',0,'這句是對的！題目找「錯誤」——是不是忘了看圈起來的字？'],
+  ['母海龜產卵後會留下來照顧小海龜',1,'答對！就是剛才打叉的那一個。'],
+  ['小海龜會朝著海面的亮處爬',0,'這句是對的！題目要找「錯誤」的。'],
+  ['路燈可能讓小海龜走錯方向',0,'這句是對的！題目要找「錯誤」的。']]},
+ {t:'say',x:'很多粗心，都是讀到一半忘了題目在問「錯誤」。<b>先圈否定字 → 每個選項打勾或打叉 → 選那個叉</b>，就不會錯。'}]},
+
+{name:'新詩題把線索拼起來',ex:'把詩裡每個特徵列出來，找全部都符合的。',poem:1,
+ title:'我是誰',paras:[
+ ['我有一根細細長長的脖子，'],['頂著一朵不會凋謝的花。'],['晴天，我縮在門邊打瞌睡；'],['雨天，我在你的頭頂上盛開。'],
+ ['嘩啦啦的雨聲，是我最愛聽的鼓聲，'],['可是回到家，你總是把我倒著掛起來，'],['讓我一滴一滴，把眼淚流乾。']],
+ steps:[
+ {t:'say',x:'第 8 招：<b>新詩題把線索拼起來</b>。猜物詩的每一行都藏著一個特徵。把特徵一個一個列出來，答案必須<b>全部都符合</b>。'},
+ {t:'collect',q:'在詩上點每一行，把 7 個線索都找出來：',need:[0,1,2,3,4,5,6],n:{0:'有細長的「脖子」→ 有一根長長的柄',1:'像花，卻不會謝 → 不是真的花',2:'晴天用不到，放在門邊',3:'雨天在頭頂上「開」→ 撐開',4:'雨打在它身上，聲音像打鼓',5:'回家後被倒著掛',6:'「眼淚」是雨水 → 掛著讓水滴乾'},ok:'7 個線索都找齊了！'},
+ {t:'choice',q:'這首詩寫的「我」是什麼？',o:[
+  ['向日葵',0,'向日葵有長莖、像花，但它會凋謝，也不會雨天在你頭上開、被倒掛。只符合一兩個線索，不行！'],
+  ['雨衣',0,'雨衣雨天會用，但沒有細長的「脖子」，也不會像花一樣「開」。'],
+  ['帽子',0,'帽子在頭上，但晴天也會戴，也沒有脖子，更不會倒掛滴水。'],
+  ['雨傘',1,'全部符合！長柄＝脖子、撐開像花、晴天放門邊、雨天在頭上開、雨打傘面像鼓聲、回家倒掛晾乾。']]},
+ {t:'say',x:'猜物詩的陷阱：干擾選項<b>只符合一兩個特徵</b>。像稻草人那題——有骨架、披著衣裳、在風中徬徨、「自己都不實在」——要每個都對得上才是答案。'}]},
+
+{name:'圖表題先看標題和單位',ex:'先看表格在比較什麼、單位是什麼、符號代表什麼。',
+ title:'六年級資源回收比賽成績',
+ table:'<table><thead><tr><th>班級</th><th class="n">第 1 週</th><th class="n">第 2 週</th><th class="n">第 3 週</th></tr></thead><tbody><tr><td>六甲</td><td class="n">12 ★</td><td class="n">9 △</td><td class="n">11 ○</td></tr><tr><td>六乙</td><td class="n">10 ○</td><td class="n">13 ★</td><td class="n">10 ○</td></tr><tr><td>六丙</td><td class="n">8 △</td><td class="n">11 ○</td><td class="n">15 ★</td></tr></tbody></table><p class="note" style="text-indent:0;margin-top:12px">（單位：公斤）<br>說明：★ 該週第一名（也達到目標）　○ 達到目標（10 公斤以上）　△ 沒有達到目標</p>',
+ steps:[
+ {t:'say',x:'第 9 招：<b>圖表題先看標題和單位</b>，再看符號說明，最後才回答。很多人一看到數字就急著算，結果算錯東西。'},
+ {t:'choice',q:'第一步：這張表在比較什麼？',o:[['各班的人數',0,'數字的單位是公斤，不是人。'],['各班每週資源回收的重量',1,'對！看標題「資源回收比賽成績」。'],['各班的考試成績',0,'標題寫的是「資源回收比賽」喔。']]},
+ {t:'choice',q:'第二步：表格裡的數字，單位是什麼？',o:[['公克',0,'再看一次表格下方的括號。'],['個',0,'再看一次表格下方的括號。'],['公斤',1,'對！單位常常藏在表格角落或標題旁的括號裡。']]},
+ {t:'choice',q:'第三步：表格下方的說明裡，「△」代表什麼？',o:[['該週第一名',0,'那是 ★。'],['沒有達到目標',1,'對！符號一定要先讀說明，不能自己猜。'],['進步最多',0,'說明裡沒有這個意思，是自己猜的。']]},
+ {t:'choice',q:'哪一班<b>三週都</b>達到回收目標？',o:[['六甲',0,'六甲第 2 週只有 9 公斤（△），沒達標。'],['六乙',1,'答對！10、13、10 都在 10 公斤以上，沒有出現 △。'],['六丙',0,'六丙總量最多，但第 1 週只有 8 公斤（△）。「總量最多」不等於「每週都達標」，這是陷阱！']]},
+ {t:'choice',q:'三週加起來，回收總量最多的是哪一班？',o:[['六甲',0,'12＋9＋11＝32，還不是最多。'],['六乙',0,'10＋13＋10＝33，差一點點。'],['六丙',1,'8＋11＋15＝34 公斤，最多！注意：三班都只拿過一次 ★，不能用星星數量判斷。']]},
+ {t:'say',x:'圖表題口訣：<b>標題 → 單位 → 符號說明 → 再回答</b>。看清楚題目問的是「每週都」還是「加起來」，兩種問法答案不一樣！'}]}
+];
+
+/* ---------- 綜合挑戰（考古題原題） ---------- */
+const lbl=(n,kcal,c,na,ing,vol,mfg,exp)=>`<div class="lab"><b>品名：${n}</b><span>營養標示（每 100 毫升）：</span><span>　熱量：${kcal}</span><span>　碳水化合物：${c}</span><span>　鈉：${na}</span><span>成分：${ing}</span><span>容量：${vol}</span><span>製造日期：${mfg}</span><span>保存期限：${exp}</span></div>`;
+const F={title:'考古題實戰 4 題',qs:[
+ {src:'國語試題五　第 28 題',k:4,
+  paras:[['學習陶笛對一般人而言或許不難，','但對唐氏症孩子而言，卻是艱辛且漫長的道路，','必須不斷地反覆練習，才能學會簡單的旋律，','但一群唐寶寶不僅學會陶笛，還考取街頭藝人證照，','勇敢站上街頭秀才藝，為自己的人生找到出路。']],by:'－中國時報〈唐寶寶樂團〉',
+  q:'關於上面這則新聞，下面的說明哪一個是正確的？',
+  o:['唐氏症孩子不斷地反覆練習，最終只能學到簡單的旋律','學習陶笛對唐寶寶而言並不困難','唐寶寶比一般人容易考取街頭藝人證照','唐寶寶站上街頭秀才藝，為人生找到出路'],a:3,
+  tip:'每個選項都回新聞找一句「證據」。小心選項偷偷多加的字，像「只能」、「比……容易」。',
+  why:'這題問「哪一個正確」，四個選項都是用新聞裡的字改寫的，每個看起來都很像對的。只能一個一個回原文找證據，有寫才選，所以用第 4 招。',
+  x:'(A) 原文是「才能學會簡單的旋律，但……不僅學會陶笛，還考取證照」，「最終只能」是多加的字 ✗<br>(B) 原文說對唐寶寶是「艱辛且漫長的道路」，和選項相反 ✗<br>(C) 原文沒有比較誰比較容易考到證照，沒寫 ✗<br>(D) 最後一句「勇敢站上街頭秀才藝，為自己的人生找到出路」，有證據 ✓'},
+ {src:'國文試題十　第 31 題',k:6,
+  paras:[['凡是像樣的文章，沒有不是經心用意，字斟句酌的。','有的人是寫出來，改了又改；','有的人像是文不加點，一揮而就，事實上他不過是在腹稿上多費了些斟酌工夫，想了又想，從意思到布局到詞句都想到十分妥帖，那麼，寫出來當然可以不再修改。'],
+   ['歐陽脩是最不怕改文章的。','他可以把初稿的一大段刪成一句，','他可以把一篇送出的稿子，專差追回，添兩個「而」字。','他可以把一篇底稿，貼到牆上，慢慢琢磨多天。','他可以把一篇大文章，全部重寫。','一直到晚年，還把作成的文章，改了又改。','連他的家人都覺得有些多事，問他：「您這一把年紀，還怕先生嗎？」','他說：「不是怕先生，是怕後生啊！」']],by:'－《容若散文集・談改文章》（節錄）',
+  q:'「不是怕先生，是怕後生啊」，歐陽脩這句話是下列何者的表現？',
+  o:['對後輩能力不足的擔憂','對所作文章負責的態度','對名實不符的批評','對生不逢時的感嘆'],a:1,
+  tip:'先看歐陽脩前面「做了哪些事」，再想：他為什麼要這樣回答家人？（「先生」是老師，「後生」是後代的人。）',
+  why:'歐陽脩沒有直接說「我要對文章負責」，這個意思藏在他的話裡。題目問「這句話是什麼的表現」，就是要你從他做的事去推出他真正的想法，所以用第 6 招。也要用第 5 招把「先生」「後生」放回句子裡理解。',
+  x:'線索：刪成一句、追回稿子添兩個字、貼牆上琢磨多天、晚年還在改——他非常在意文章寫得好不好。「怕後生」是怕文章流傳下去，被後代的讀者看到不好，所以是對自己的文章負責 ✓<br>(A) 陷阱：「怕後生」不是擔心後輩能力不足，反而是在意後人的眼光 ✗<br>(C)(D) 文中都沒有提到 ✗'},
+ {src:'國語試題六　第 38 題',k:7,
+  paras:[['意志需要鍛鍊，目標是要「做自己的主人」。','我們平常難道不是自己的主人嗎？','不是的，我們往往是自己的奴隸。','情感使人困惑，慾望使人難以自拔，','無知更讓人像黑夜航行的船隻，從心所欲而到處踰矩，隨時都有觸礁沉沒的危險。'],
+   ['安定的生活，總會形成習慣。','習慣一旦成為牢籠，反過來束縛了自己。','定期反省，超越習慣，並非容易的事情。','偉大的行為，都源自於自主的意志。','意志可以結合心中意念與身體動作，表現即知即行的力量。']],by:'－傅佩榮〈做自己的主人〉',
+  q:'下列何者<span class="neg">不是</span>「做自己的主人」的必要條件？',
+  o:['擁有即知即行的力量','養成牢不可破的習慣','不可陷入無知的狀態','從情感慾望中超脫而出'],a:1,
+  tip:'先把「不是」圈起來（點一下它）。再把四個選項回文章各對一次，打勾或打叉，選打叉的那一個。',
+  why:'題目有否定字「不是」，要找的是文章沒寫、或寫相反的選項。這種題目最容易讀到一半忘記在找「不是」，所以要先圈字，再逐一對照，用第 7 招。',
+  x:'(A) 第 2 段「表現即知即行的力量」→ 是條件 ✓<br>(B) 文章說「習慣一旦成為牢籠，反過來束縛了自己」，要「超越習慣」——和「牢不可破的習慣」相反 ✗ → 所以「不是」條件，選它<br>(C) 「無知更讓人像黑夜航行的船隻」→ 不可無知 ✓<br>(D) 「情感使人困惑，慾望使人難以自拔」→ 要從中超脫 ✓'},
+ {src:'國語試題八　第 26 題',k:9,
+  html:'<div class="labs">'+lbl('嘉香綠茶','84 大卡','21 公克','9.6 毫克','綠茶、水、砂糖、天然香料','300ml','111.12.25','10 個月')+lbl('義起可樂','147 大卡','38.5 公克','6 毫克','碳酸水、高果糖糖漿、焦糖、磷酸、香料（含咖啡因）','350ml','2022.12.15','1 年')+lbl('臺灣午茶','105 大卡','32.76 公克','11 毫克','大吉嶺紅茶、水、砂糖、天然香料','420ml','2022.07.19','9 個月')+'</div>',
+  q:'民國 112 年 3 月 19 日這天，同同想要先喝<b>最早到期</b>的飲料，他應該選擇哪一瓶？',
+  o:['嘉香綠茶','義起可樂','臺灣午茶','義起可樂或臺灣午茶皆可'],a:2,
+  tip:'先想題目要比較什麼，只看需要的那兩行。再看「單位」：年份的寫法三瓶都一樣嗎？保存期限是「月」還是「年」？',
+  why:'標示上有熱量、鈉、容量一大堆數字，但題目只問「到期」，只需要看製造日期和保存期限。而且年份有民國也有西元、期限有月也有年，單位不統一——這正是第 9 招要你先看清楚的地方。',
+  x:'全部換成西元（民國年＋1911）：<br>嘉香綠茶 111.12.25＝2022/12/25，＋10 個月 → 2023/10/25<br>義起可樂 2022/12/15，＋1 年 → 2023/12/15<br>臺灣午茶 2022/7/19，＋9 個月 → <b>2023/4/19（最早）</b><br>民國 112 年＝2023 年，3/19 那天三瓶都還沒過期，最早到期的是臺灣午茶 ✓<br>陷阱：看到「111」比「2022」小，就以為嘉香綠茶最舊；或只比製造日期，忘了加上保存期限。'}]};
+const CAUSES=['不會（觀念）','粗心','時間不夠','中陷阱'];
+const TARGET=300;
+
+/* ---------- 共用 ---------- */
+let tick=null;
+const stopTimer=()=>{clearInterval(tick);tick=null;timerEl.hidden=true};
+const paperHTML=(d,ids)=>{
+ if(d.table)return `<h4>${d.title}</h4>${d.table}`;
+ let i=0;
+ return `<h4>${d.poem?'〈'+d.title+'〉':d.title}</h4>`+d.paras.map(p=>'<p>'+p.map(s=>`<span class="s" data-i="${i++}">${s}</span>`).join('')+'</p>').join('');
+};
+
+/* ---------- 首頁 ---------- */
+function home(){
+ stopTimer();homeBtn.hidden=true;
+ const done=L.filter((_,i)=>S.stars[i+1]).length;
+ const tests=S.tests.slice().reverse();
+ app.innerHTML=`
+ <section class="hero">${owl()}
+  <div><h2>跟著貓頭鷹老師，一招一招學閱讀</h2>
+  <div class="say">嗨！考卷上的閱讀題，其實有 <b>9 個破解技巧</b>。每一關我們會讀一篇短文，我陪你一步一步做：畫線、圈字、找證據。<br>九招學完，再來挑戰「綜合測驗」，看看自己能不能全部用上！<span class="note">（已完成 ${done} / 9 招）</span></div></div>
+ </section>
+ <div class="grid">
+ ${L.map((l,i)=>`<button class="card" data-go="lesson-${i+1}"><span class="no">${i+1}</span><span class="nm">${l.name}</span><span class="ex">${l.ex}</span><span class="stars">${starStr(S.stars[i+1]||0)}</span></button>`).join('')}
+  <button class="card final" data-go="final"><span class="no">綜合挑戰</span><span class="nm">${F.title}・協同考古題原題・建議 ${TARGET/60} 分鐘</span><span class="ex">每題下方提示要用哪一招；交卷後說明為什麼這題適用這一招，並記錄錯因。</span></button>
+ </div>
+ <h3>家長紀錄：綜合挑戰</h3>
+ ${tests.length?`<div class="scroll"><table><thead><tr><th>日期</th><th class="n">得分</th><th class="n">用時</th><th class="n">每題秒數</th><th class="n">不確定</th><th>錯因</th></tr></thead><tbody>${tests.map(t=>`<tr><td>${t.d}</td><td class="n">${t.score} / ${t.of||5}</td><td class="n">${fmt(t.t)}</td><td class="n">${Math.round(t.t/(t.of||5))} 秒</td><td class="n">${t.items.filter(x=>x.u).length}</td><td>${t.items.filter(x=>!x.ok).map((x,j)=>`第${x.n}題：${x.c!=null?CAUSES[x.c]:'未填'}`).join('、')||'全對'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">還沒有紀錄。完成綜合挑戰後，分數、用時與錯因會記在這台裝置上。</p>'}
+ <p class="note">紀錄只存在這台裝置的瀏覽器裡。</p>`;
+}
+
+/* ---------- 關卡 ---------- */
+let C=null;
+function lesson(n){
+ stopTimer();homeBtn.hidden=false;
+ const l=L[n-1];
+ C={n,l,step:0,miss:0,shown:!l.hide,marks:new Set(),found:new Set(),mode:null};
+ app.innerHTML=`<div class="lhead"><span class="badge">第 ${n} 招</span><h2>${l.name}</h2><p>${l.ex}</p><div class="dots" id="dots"></div></div>
+ <div class="lgrid"><section class="sheet${l.poem?' poem':''}" id="paper"></section><section class="coach"><div class="coach" id="log"></div><div id="act"></div></section></div>`;
+ drawPaper();run();
+}
+function drawPaper(){
+ const p=$('#paper');if(!p)return;
+ if(!C.shown){p.innerHTML='<div class="cover">文章先蓋起來<br>先看右邊的題目！</div>';return}
+ p.innerHTML=paperHTML(C.l);
+ p.classList.toggle('pick',C.mode==='pick'||C.mode==='collect');
+ p.querySelectorAll('.s').forEach(s=>{if(C.marks.has(+s.dataset.i))s.classList.add('hl')});
+}
+function dots(){$('#dots').innerHTML=C.l.steps.map((_,i)=>`<span class="${i<C.step?'d':i===C.step?'c':''}"></span>`).join('')}
+function addLog(html,teacher){
+ const d=document.createElement('div');
+ if(teacher){d.className='row';d.innerHTML=owl()+`<div class="say">${html}</div>`}else{d.className='done';d.innerHTML=html}
+ $('#log').appendChild(d);
+}
+function next(){C.step++;run()}
+function goBtn(label='繼續'){const b=document.createElement('button');b.className='go';b.textContent=label+' →';b.onclick=next;return b}
+function run(){
+ const st=C.l.steps[C.step],act=$('#act');
+ C.mode=st?st.t:null;dots();drawPaper();
+ if(!st)return finish();
+ if(st.t==='say'){
+  if(st.reveal){C.shown=true;drawPaper()}
+  addLog(st.x,1);act.innerHTML='';act.appendChild(goBtn(C.step===C.l.steps.length-1?'完成這一招':'我懂了'));
+  act.querySelector('button').focus({preventScroll:true});
+  return;
+ }
+ const box=document.createElement('div');box.className='q';act.innerHTML='';act.appendChild(box);
+ if(st.t==='choice'){
+  box.innerHTML=`<div class="qt">${st.q}</div><div class="opts">${st.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">(${ABCD[i]})</span><span>${o[0]}</span></button>`).join('')}</div><div id="fb"></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   const o=st.o[+b.dataset.i],fb=$('#fb');
+   if(o[1]){b.classList.add('ok');box.querySelectorAll('.opt').forEach(x=>x.disabled=true);fb.className='fb ok';fb.innerHTML=o[2];solved(box,`${st.q.replace(/<br>.*/,'')}　<b>✓ ${o[0]}</b>`)}
+   else{b.classList.add('bad');b.disabled=true;C.miss++;fb.className='fb bad';fb.innerHTML=o[2]+'<br>再試一次！'}
+  });
+ }
+ if(st.t==='pick'||st.t==='collect'){
+  box.innerHTML=`<div class="qt">${st.q}</div><div class="hint">${window.innerWidth<860?'↑ 往上滑，':'← '}在文章上點句子</div>${st.t==='collect'?'<ol class="notes" id="notes"></ol>':''}<div id="fb"></div>`;
+ }
+ if(st.t==='judge'){
+  box.innerHTML=`<div class="qt">${st.q}</div>`+st.it.map((r,i)=>`<div class="jrow" data-r="${i}"><span>${r[0]}</span><span class="jb">${st.lb.map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}</span></div>`).join('');
+  let left=st.it.length;
+  box.querySelectorAll('.jrow').forEach(row=>{
+   const r=st.it[+row.dataset.r];
+   row.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    let f=row.querySelector('.fb');if(!f){f=document.createElement('div');row.appendChild(f)}
+    if(+b.dataset.j===r[1]){b.classList.add('opt','ok');row.querySelectorAll('button').forEach(x=>x.disabled=true);f.className='fb ok';f.innerHTML=r[2];if(--left===0)solved(box,'每個說法都找過證據了 <b>✓</b>')}
+    else{b.classList.add('opt','bad');b.disabled=true;C.miss++;f.className='fb bad';f.innerHTML='再想想：回文章找找看，到底有沒有寫？'}
+   });
+  });
+ }
+ if(st.t==='circle'){
+  box.innerHTML=`<div class="qt">${st.q}</div><div class="words">${st.w.map((w,i)=>`<button data-i="${i}">${w}</button>`).join('')}</div><div id="fb"></div>`;
+  box.querySelectorAll('.words button').forEach(b=>b.onclick=()=>{
+   const fb=$('#fb');
+   if(+b.dataset.i===st.a){b.classList.add('circled');box.querySelectorAll('.words button').forEach(x=>x.disabled=true);fb.className='fb ok';fb.innerHTML=st.ok;solved(box,'圈出否定字 <b>✓ 「錯誤」</b>')}
+   else{C.miss++;fb.className='fb bad';fb.innerHTML='「'+b.textContent+'」不是否定字喔，再找找。'}
+  });
+ }
+}
+function solved(box,summary){
+ const b=goBtn();b.onclick=()=>{box.parentNode.innerHTML='';addLog(summary,0);next()};
+ box.appendChild(b);b.focus({preventScroll:true});
+}
+$('#app').addEventListener('click',e=>{
+ const s=e.target.closest('#paper .s');if(!s||!C||(C.mode!=='pick'&&C.mode!=='collect'))return;
+ const st=C.l.steps[C.step],i=+s.dataset.i,fb=$('#fb');if(!fb||fb.dataset.lock)return;
+ if(st.t==='pick'){
+  if(st.a.includes(i)){C.marks.add(i);fb.dataset.lock=1;C.mode=null;drawPaper();fb.className='fb ok';fb.innerHTML=st.ok;solved($('#act .q'),`畫線 <b>✓</b>「${s.textContent.slice(0,18)}${s.textContent.length>18?'……':''}」`)}
+  else{C.miss++;s.classList.add('no');setTimeout(()=>s.classList.remove('no'),600);fb.className='fb bad';fb.innerHTML=(st.fb[i]||'這句不是喔。回去看題目的關鍵詞，再找找。')}
+ }else{
+  if(C.found.has(i))return;
+  C.found.add(i);C.marks.add(i);s.classList.add('hl');
+  const li=document.createElement('li');li.innerHTML=`<b>「${s.textContent.replace(/[，。；、]$/,'')}」</b>→ ${st.n[i]}`;$('#notes').appendChild(li);
+  if(st.need.every(k=>C.found.has(k))){fb.dataset.lock=1;fb.className='fb ok';fb.innerHTML=st.ok+'現在看看哪個答案能「全部」符合。';C.mode=null;drawPaper();solved($('#act .q'),'7 個線索都找齊了 <b>✓</b>')}
+ }
+});
+function finish(){
+ const n=C.n,stars=C.miss===0?3:C.miss<=2?2:1;
+ S.stars[n]=Math.max(S.stars[n]||0,stars);save();
+ const act=$('#act');
+ act.innerHTML=`<div class="q"><div class="qt">第 ${n} 招完成！</div><div class="big pop stars" style="font-size:44px">${starStr(stars)}</div>
+ <p>${C.miss===0?'一次都沒錯，太厲害了！':'這一關試錯了 '+C.miss+' 次。錯了沒關係，記住陷阱長什麼樣子，考試就不會上當。'}</p>
+ <p><b>口訣：</b>${C.l.name}——${C.l.ex}</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap">${n<9?`<button class="go" data-go="lesson-${n+1}">下一招 →</button>`:`<button class="go" data-go="final">去綜合挑戰 →</button>`}<button class="go alt" data-go="lesson-${n}">再做一次</button><button class="go alt" data-go="home">回首頁</button></div></div>`;
+}
+
+/* ---------- 綜合挑戰 ---------- */
+let T=null;
+const N=F.qs.length;
+const passHTML=(it,qi)=>{if(it.html)return it.html;let i=0;return it.paras.map(p=>'<p>'+p.map(s=>`<span class="s" data-i="${qi}-${i++}">${s}</span>`).join('')+'</p>').join('')+`<p class="by">${it.by}</p>`};
+function final(){
+ stopTimer();homeBtn.hidden=false;
+ T={ans:{},t0:0};
+ app.innerHTML=`<div class="fwrap"><div class="lhead"><span class="badge">綜合挑戰</span><h2>${F.title}</h2><p>題目全部是協同考古題原題，共 ${N} 題，建議 ${TARGET/60} 分鐘內完成。</p></div>
+ <div id="fside"><div class="row">${owl()}<div class="say">這次是真正的考古題！每一題下面都有<b>紅色提示</b>，告訴你這題要用哪一招。
+ <ol class="steps"><li><b>先看題目</b>，再讀文章。</li><li><b>邊讀邊畫線</b>：點文章的句子，就能畫上螢光筆。</li><li>看到<b>「不是」</b>，點它圈起來。</li><li>沒把握的題目，勾「不確定」。</li></ol>交卷後，老師會告訴你<b>為什麼這題要用這一招</b>。</div></div>
+ <button class="go" id="start">開始計時 →</button></div></div>`;
+ $('#start').onclick=startFinal;
+}
+function startFinal(){
+ T.t0=Date.now();timerEl.hidden=false;timerEl.classList.remove('over');
+ const upd=()=>{const s=Math.floor((Date.now()-T.t0)/1000);timerEl.textContent=fmt(s);timerEl.classList.toggle('over',s>TARGET)};upd();tick=setInterval(upd,1000);
+ const side=$('#fside');
+ side.innerHTML=F.qs.map((it,i)=>`<div class="fq" data-q="${i}"><div class="sheet fsheet pick">${passHTML(it,i)}</div>
+  <div class="qt"><b>${i+1}.</b> ${it.q}</div><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">(${ABCD[j]})</span><span>${o}</span></button>`).join('')}</div>
+  <div class="tip"><b>提示：用第 ${it.k} 招——${L[it.k-1].name}</b><br>${it.tip}</div>
+  <label class="unsure"><input type="checkbox"> 不確定</label></div>`).join('')+'<div id="sfb"></div><button class="go" id="submit">交卷</button>';
+ side.onclick=e=>{
+  const s=e.target.closest('.fsheet .s');if(s){s.classList.toggle('hl');return}
+  const n=e.target.closest('.neg');if(n){n.classList.toggle('circled');return}
+  const b=e.target.closest('.opt');if(!b)return;
+  const box=b.closest('.fq');box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');T.ans[+box.dataset.q]=+b.dataset.j;
+ };
+ $('#submit').onclick=submit;
+}
+function submit(){
+ const miss=F.qs.map((_,i)=>i).filter(i=>T.ans[i]==null);
+ if(miss.length){const f=$('#sfb');f.className='fb bad';f.textContent='還有第 '+miss.map(i=>i+1).join('、')+' 題沒作答。真的不會也要猜一個，劃卡不能空白！';return}
+ const secs=Math.round((Date.now()-T.t0)/1000);stopTimer();
+ const items=F.qs.map((q,i)=>({n:i+1,my:T.ans[i],ok:T.ans[i]===q.a,u:document.querySelector(`.fq[data-q="${i}"] input`).checked,c:null}));
+ const rec={d:today(),t:secs,score:items.filter(x=>x.ok).length,of:N,items};
+ S.tests.push(rec);save();result(rec);
+}
+function result(rec){
+ const per=Math.round(rec.t/N);
+ app.innerHTML=`<div class="fwrap"><div class="lhead"><span class="badge">綜合挑戰・成績</span><h2>答對 <span class="big">${rec.score}</span> / ${N} 題</h2>
+ <p>用時 <b>${fmt(rec.t)}</b>（建議 ${TARGET/60}:00 以內）・每題平均 <b>${per} 秒</b>・勾「不確定」<b>${rec.items.filter(x=>x.u).length}</b> 題</p></div>
+ <div class="row">${owl()}<div class="say">${rec.score===N?'全部答對！考古題也難不倒你！':'我們一題一題看。答錯的題目，請選一個<b>錯因</b>：是真的不會、粗心、時間不夠，還是中了陷阱？'}<br>每一題我都寫了<b>「為什麼這題要用這一招」</b>，下次看到類似的題目，就知道要出哪一招。${rec.t>TARGET?'<br>這次超過建議時間了，下次試試先看題目，讀文章時只在關鍵處放慢。':''}</div></div>
+ <div style="margin-top:16px">${F.qs.map((q,i)=>{const it=rec.items[i];return `<div class="fq"><div class="src">${q.src}</div><div class="qt"><b>${i+1}.</b> ${q.q}${it.u?'<span class="tag">不確定</span>':''}</div>
+ <div class="opts">${q.o.map((o,j)=>`<div class="opt ${j===q.a?'ok':j===it.my?'bad':''}"><span class="l">(${ABCD[j]})</span><span>${o}</span>${j===it.my?'<span class="mine">你的答案</span>':''}</div>`).join('')}</div>
+ <div class="why"><b>為什麼這題要用第 ${q.k} 招——${L[q.k-1].name}？</b><br>${q.why}</div>
+ <div class="fb ${it.ok?'ok':'bad'}"><b>${it.ok?'✓ 答對了！':'✗ 正確答案是 ('+ABCD[q.a]+')'}</b><br>${q.x}</div>
+ ${it.ok?'':`<div class="causes" data-i="${i}">${CAUSES.map((c,j)=>`<button data-c="${j}">${c}</button>`).join('')}</div>`}
+ <button class="go alt" data-go="lesson-${q.k}">複習第 ${q.k} 招</button></div>`}).join('')}</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" data-go="final">再挑戰一次</button><button class="go alt" data-go="home">回首頁看紀錄</button></div></div>`;
+ app.querySelectorAll('.causes').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));rec.items[+g.dataset.i].c=+b.dataset.c;save()});
+}
+
+/* ---------- 路由 ---------- */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(location.hash==='#'+g.dataset.go)route();else location.hash=g.dataset.go;window.scrollTo(0,0)});
+homeBtn.onclick=()=>{location.hash='home'};
+function route(){
+ const h=location.hash.slice(1);const m=h.match(/^lesson-([1-9])$/);
+ if(m)lesson(+m[1]);else if(h==='final')final();else home();
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
